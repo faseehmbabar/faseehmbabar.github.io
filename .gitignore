@@ -1,1 +1,31 @@
 .DS_Store
+
+# Local compiler/toolchain folders and build output
+/build/
+/emsdk/
+/raylib/
+/.emscripten_cache/
+/game-build-local/
+/private-assets/
+assets/sprites/**
+!assets/sprites/README.md
+assets/game-art/**
+!assets/game-art/README.md
+# A data package can contain private artwork; only publish it deliberately.
+game-build/*.data
+# Local credentials and environment settings
+.env
+.env.*
+!.env.example
+*.o
+*.a
+*.bc
+*.ll
+*.wasm.map
+*.tmp
+*.log
+*.swp
+*.dSYM/
+
+# Keep game-build/game.js, game-build/game.wasm, and game-build/game.data
+# tracked: GitHub Pages needs these compiled browser files to run the game.
