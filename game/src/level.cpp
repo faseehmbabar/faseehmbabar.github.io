@@ -39,17 +39,20 @@ int enemySpawnCount = 0;
 Texture2D backgroundTex;
 Texture2D tileTex;
 Texture2D treeTex;
+Texture2D tree2Tex;
 
 void LoadLevelArt() {
     backgroundTex = LoadOptionalTexture(ART_BACKGROUND);
     tileTex = LoadOptionalTexture(ART_TILE);
     treeTex = LoadOptionalTexture(ART_TREE);
+    tree2Tex = LoadOptionalTexture(ART_TREE2);
 }
 
 void UnloadLevelArt() {
     if (backgroundTex.id != 0) UnloadTexture(backgroundTex);
     if (tileTex.id != 0) UnloadTexture(tileTex);
     if (treeTex.id != 0) UnloadTexture(treeTex);
+    if (tree2Tex.id != 0) UnloadTexture(tree2Tex);
 }
 
 void ResetLevel() {
@@ -170,12 +173,15 @@ bool ReachedFlag(Rectangle box) {
 void DrawBackground(float cameraX) {
     if (backgroundTex.id != 0) {
         // Stretch to screen height, repeat sideways, scroll slower than the level (parallax).
+        // Every second copy is mirrored, so the edges always match: no visible seam.
         float scale = (float)SCREEN_H / backgroundTex.height;
-        float width = backgroundTex.width * scale;
-        float offset = fmodf(cameraX * 0.3f, width);
-        Rectangle source = {0, 0, (float)backgroundTex.width, (float)backgroundTex.height};
-        for (float x = -offset; x < SCREEN_W; x += width) {
-            DrawTexturePro(backgroundTex, source, Rectangle{x, 0, width, (float)SCREEN_H},
+        float width = roundf(backgroundTex.width * scale);
+        float scroll = floorf(cameraX * 0.3f);
+        int first = (int)floorf(scroll / width);
+        for (int i = first; i * width - scroll < SCREEN_W; i++) {
+            Rectangle source = {0, 0, (float)backgroundTex.width, (float)backgroundTex.height};
+            if (i % 2 != 0) source.width = -source.width;        // mirror odd copies
+            DrawTexturePro(backgroundTex, source, Rectangle{i * width - scroll, 0, width, (float)SCREEN_H},
                            Vector2{0, 0}, 0.0f, WHITE);
         }
         return;
@@ -191,11 +197,13 @@ void DrawBackground(float cameraX) {
 void DrawTree(int col, int row) {
     float centerX = col * TILE_SIZE + TILE_SIZE / 2.0f;
     float groundY = (row + 1) * TILE_SIZE;
-    if (treeTex.id != 0) {
-        float height = TILE_SIZE * 3.5f;                       // about 3.5 tiles tall
-        float width = treeTex.width * (height / treeTex.height);
-        Rectangle source = {0, 0, (float)treeTex.width, (float)treeTex.height};
-        DrawTexturePro(treeTex, source, Rectangle{centerX - width / 2, groundY - height, width, height},
+    // Alternate between the two tree pictures (if there is a second one).
+    Texture2D tex = (col % 2 == 1 && tree2Tex.id != 0) ? tree2Tex : treeTex;
+    if (tex.id != 0) {
+        float height = tex.height * TREE_SCALE;
+        float width = tex.width * TREE_SCALE;
+        Rectangle source = {0, 0, (float)tex.width, (float)tex.height};
+        DrawTexturePro(tex, source, Rectangle{roundf(centerX - width / 2), groundY - height, width, height},
                        Vector2{0, 0}, 0.0f, WHITE);
         return;
     }
@@ -209,7 +217,16 @@ void DrawTile(int col, int row, char c) {
     int x = col * TILE_SIZE;
     int y = row * TILE_SIZE;
     if (tileTex.id != 0) {
-        Rectangle source = {0, 0, (float)tileTex.width, (float)tileTex.height};
+        // tile.png is a strip of square tiles: the last one is dirt (fill),
+        // the ones before it are grass-top variants used on surfaces.
+        int size = tileTex.height;
+        int count = tileTex.width / size;
+        int index = 0;
+        if (count > 1) {
+            bool surface = !IsSolidTile(col, row - 1);
+            index = surface ? col % (count - 1) : count - 1;
+        }
+        Rectangle source = {(float)(index * size), 0, (float)size, (float)size};
         DrawTexturePro(tileTex, source, Rectangle{(float)x, (float)y, (float)TILE_SIZE, (float)TILE_SIZE},
                        Vector2{0, 0}, 0.0f, WHITE);
         return;

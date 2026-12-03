@@ -2,6 +2,9 @@
 # Builds the C++ game for the website.
 # Output: game/web/game.js, game.wasm and game.data (the art). Commit all three.
 #
+# You only need this after changing the C++ code or the art. The built files
+# are already committed, so the website works without running it.
+#
 # Usage (from anywhere):  sh game/build.sh
 # Needs Emscripten once:  brew install emscripten
 set -eu

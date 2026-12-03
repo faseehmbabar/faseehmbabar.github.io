@@ -16,7 +16,10 @@ const int LEVEL_ROWS = 12;
 // ---------- Player physics (pixels and seconds) ----------
 const float GRAVITY        = 2200.0f;
 const float MAX_FALL_SPEED = 900.0f;
-const float WALK_SPEED     = 260.0f;
+const float WALK_SPEED     = 320.0f;  // top running speed
+const float GROUND_ACCEL   = 2400.0f; // how fast you reach top speed (about 0.13 s)
+const float GROUND_DECEL   = 3200.0f; // how fast you stop when you let go
+const float AIR_ACCEL      = 1600.0f; // a little less control in the air
 const float JUMP_SPEED     = 820.0f;  // starting upward speed of a jump
 const float JUMP_CUT       = 0.45f;   // letting go of jump early keeps this much speed (short hops)
 const float COYOTE_TIME    = 0.10f;   // you can still jump this long after walking off a ledge
@@ -26,6 +29,9 @@ const float STOMP_BOUNCE   = 560.0f;  // bounce after landing on an enemy
 const float PLAYER_WIDTH = 28.0f;
 const float PLAYER_HEIGHT = 64.0f;
 const float PLAYER_SCALE = 1.5f;     // how much to enlarge the player sprites
+
+// ---------- Camera ----------
+const float CAMERA_SMOOTHING = 10.0f; // higher = camera catches up faster
 
 // ---------- Enemies ----------
 const int   MAX_ENEMIES   = 32;
@@ -54,11 +60,15 @@ const int FIRE_MAX_INTENSITY = 37;  // hottest colour in the palette (white)
 const float FIRE_RISE_TIME = 1.1f;   // seconds the flames climb before the scene swaps
 
 // ---------- Art files (inside game/assets/) ----------
-// Character sheets are one horizontal strip of square frames.
-// Frame count is worked out automatically: image width / image height.
+// Character sheets are one horizontal strip of frames. Square frames are counted
+// automatically (width / height); other sheets pass their frame count to LoadAnimation.
+// tile.png: one square tile, or a strip of square tiles where the LAST one is the
+// fill (dirt) and the others are surface (grass) variants.
 #define ART_BACKGROUND   "assets/background.png"
 #define ART_TILE         "assets/tile.png"
 #define ART_TREE         "assets/tree.png"
+#define ART_TREE2        "assets/tree2.png"  // optional second tree, used for every other 'T'
+const float TREE_SCALE = 1.3f;
 #define ART_PLAYER_IDLE  "assets/player-idle.png"
 #define ART_PLAYER_RUN   "assets/player-run.png"
 #define ART_PLAYER_JUMP  "assets/player-jump.png"
