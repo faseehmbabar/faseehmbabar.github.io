@@ -1,5 +1,6 @@
 // sprites.cpp
 #include "sprites.h"
+#include <cmath>
 
 Texture2D LoadOptionalTexture(const char *path) {
     Texture2D texture = {};
@@ -11,20 +12,26 @@ Texture2D LoadOptionalTexture(const char *path) {
     return texture;
 }
 
-Animation LoadAnimation(const char *path, float fps) {
+Animation LoadAnimation(const char *path, float fps, int frames) {
     Animation anim = {};
     anim.texture = LoadOptionalTexture(path);
     anim.loaded = anim.texture.id != 0;
     anim.fps = fps;
     if (!anim.loaded) return anim;
 
-    // Frames are square, side by side: a 640x80 strip holds 8 frames of 80x80.
     anim.frameH = anim.texture.height;
-    anim.frameW = anim.texture.height;
-    anim.frameCount = anim.texture.width / anim.frameW;
-    if (anim.frameCount < 1) {            // a single picture that is taller than wide
-        anim.frameW = anim.texture.width;
-        anim.frameCount = 1;
+    if (frames > 0) {
+        // We were told how many frames there are: 256 wide / 4 frames = 64 wide each.
+        anim.frameCount = frames;
+        anim.frameW = anim.texture.width / frames;
+    } else {
+        // Square frames side by side: a 640x80 strip holds 8 frames of 80x80.
+        anim.frameW = anim.texture.height;
+        anim.frameCount = anim.texture.width / anim.frameW;
+        if (anim.frameCount < 1) {        // a single picture that is taller than wide
+            anim.frameW = anim.texture.width;
+            anim.frameCount = 1;
+        }
     }
     // Default feet point: bottom-centre of the frame.
     anim.anchorX = anim.frameW / 2.0f;
@@ -54,7 +61,8 @@ void DrawAnimation(const Animation &anim, int frame, float feetX, float feetY,
         source.width = -source.width;       // negative width = mirror image in raylib
         anchorX = anim.frameW - anim.anchorX;
     }
-    Rectangle dest = {feetX - anchorX * scale, feetY - anim.anchorY * scale,
+    // Whole-pixel positions keep the pixel art crisp while things move smoothly.
+    Rectangle dest = {roundf(feetX - anchorX * scale), roundf(feetY - anim.anchorY * scale),
                       anim.frameW * scale, anim.frameH * scale};
     DrawTexturePro(anim.texture, source, dest, Vector2{0, 0}, 0.0f, tint);
 }

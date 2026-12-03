@@ -17,10 +17,11 @@ const int JUMP_FIRST_FRAME = 2;
 const int JUMP_LAST_FRAME = 12;
 
 void LoadPlayerArt() {
-    idleAnim = LoadAnimation(ART_PLAYER_IDLE, 8.0f);
-    runAnim = LoadAnimation(ART_PLAYER_RUN, 12.0f);
+    idleAnim = LoadAnimation(ART_PLAYER_IDLE, 6.0f, 4);   // 4 frames of 64x80
+    runAnim = LoadAnimation(ART_PLAYER_RUN, 14.0f);
     jumpAnim = LoadAnimation(ART_PLAYER_JUMP, 0.0f);
     // Feet positions measured from the PNGs (the run frames have empty space under the feet).
+    SetAnchor(idleAnim, 32, 64);
     SetAnchor(runAnim, 45, 67);
     SetAnchor(jumpAnim, 24, 64);
 }
@@ -75,11 +76,24 @@ bool ConfirmPressed() {
 
 // ----------------------------- update -----------------------------
 
+// Moves `value` towards `target` by at most `step`.
+float MoveTowards(float value, float target, float step) {
+    if (value < target) return (value + step > target) ? target : value + step;
+    if (value > target) return (value - step < target) ? target : value - step;
+    return value;
+}
+
 void UpdatePlayer(float dt) {
     player.previousBottom = player.box.y + player.box.height;
 
+    // Speed up and slow down quickly instead of starting/stopping instantly: feels smoother.
     float move = MoveInput();
-    player.velocity.x = move * WALK_SPEED;
+    float targetSpeed = move * WALK_SPEED;
+    float accel;
+    if (!player.onGround) accel = AIR_ACCEL;
+    else if (move == 0) accel = GROUND_DECEL;
+    else accel = GROUND_ACCEL;
+    player.velocity.x = MoveTowards(player.velocity.x, targetSpeed, accel * dt);
     if (move < 0) player.facingLeft = true;
     if (move > 0) player.facingLeft = false;
 
@@ -113,7 +127,7 @@ void BouncePlayer() {
 void DrawPlayer(Color tint) {
     float feetX = player.box.x + player.box.width / 2;
     float feetY = player.box.y + player.box.height;
-    bool moving = fabsf(player.velocity.x) > 1.0f;
+    bool moving = fabsf(player.velocity.x) > 20.0f;
 
     if (!player.onGround && jumpAnim.loaded) {
         // Pick the jump frame from vertical speed so the pose follows the arc:

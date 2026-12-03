@@ -16,6 +16,8 @@ assets/css/platformer.css
 
 ## Build for the website
 
+The built files in `game/web/` are already committed, so the website works as-is. Rebuild only after changing the C++ code or the art:
+
 ```sh
 brew install emscripten      # once
 sh game/build.sh             # each time you change C++ code or art
@@ -47,13 +49,15 @@ Put PNGs in `game/assets/` with these exact names. A missing file is not an erro
 
 | File | What it is |
 |---|---|
-| `background.png` | Stretched to the screen height, repeats sideways, scrolls slowly (parallax) |
-| `tile.png` | One ground/platform tile, stretched to 45×45 |
-| `tree.png` | Decoration, drawn about 3.5 tiles tall |
+| `background.png` | Stretched to the screen height, repeats sideways (every second copy mirrored so there's no seam), scrolls slowly (parallax) |
+| `tile.png` | One square tile, or a strip of square tiles: the **last** tile is dirt, the others are grass-top variants. Drawn at 45×45 |
+| `tree.png`, `tree2.png` | Decorations; every second `T` uses `tree2.png`. Size set by `TREE_SCALE` |
 | `player-idle.png`, `player-run.png`, `player-jump.png` | Player animations |
 | `enemy-idle.png`, `enemy-run.png`, `enemy-attack.png` | Enemy animations |
 
-Character sheets must be **one horizontal row of square frames**. The frame count is worked out automatically as width ÷ height, so 640×80 means 8 frames of 80×80. If your sheets are laid out differently, change `LoadAnimation` in `sprites.cpp`.
+Character sheets must be **one horizontal row of frames**. Square frames are counted automatically (640×80 means 8 frames of 80×80). For other frame sizes, pass the count, e.g. `LoadAnimation(ART_PLAYER_IDLE, 6.0f, 4)` for 4 frames of 64×80.
+
+Use PNGs exported straight from your art tool. JPEGs (or images sent through WhatsApp) lose transparency and get blurry edges.
 
 - **Feet position.** By default, a character's feet are assumed to be at the bottom-centre of each frame. If the art has empty space under the feet, call `SetAnchor` (see `LoadPlayerArt` in `player.cpp`; Thalion's run and jump sheets already have this).
 - **Enemy facing left.** If the enemy art faces left, set `ENEMY_ART_FACES_LEFT = true` in `enemy.cpp`.
@@ -90,14 +94,3 @@ Every row must be the same length. To make a pit, leave a gap in the bottom two 
 - **Collisions.** Move on X, push out of walls, then move on Y and push out of floors and ceilings (`MoveAndCollide` in `level.cpp`). Player and enemies share this code.
 - **Stomping.** If the player is falling and their feet were above the enemy's head on the previous frame, the enemy dies. Any other contact kills the player.
 - **Web link.** The page's button calls the C++ function `StartGame()`. The C++ code calls `window.onGameEvent()` in the page when the run ends.
-
-## Removing the old prototype
-
-These files from the old endless-runner prototype are replaced by this folder. Delete them from the repository root:
-
-```sh
-git rm -r game-build src BUILD.md build-web.sh assets/game-art
-rm -rf build game-build-local assets/sprites raylib
-```
-
-`assets/sprites/` is no longer needed because the two Thalion sheets were copied into `game/assets/` as `player-run.png` and `player-jump.png`.

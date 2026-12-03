@@ -87,12 +87,13 @@ void KillPlayer() {
     player.velocity = Vector2{0, -600};      // Mario-style death hop
 }
 
-void UpdateCamera() {
+void UpdateCamera(float dt) {
     // Keep the player a little left of centre, but never show outside the level.
     float target = player.box.x + player.box.width / 2 - SCREEN_W * 0.4f;
     if (target > levelWidth - SCREEN_W) target = (float)(levelWidth - SCREEN_W);
     if (target < 0) target = 0;
-    cameraX = floorf(target);                // whole pixels = no gaps between tiles
+    // Glide towards the target instead of snapping to it (same feel at any frame rate).
+    cameraX += (target - cameraX) * (1.0f - expf(-CAMERA_SMOOTHING * dt));
 }
 
 void UpdatePlaying(float dt) {
@@ -127,7 +128,7 @@ void UpdatePlaying(float dt) {
         TellWebPage(EVENT_LEVEL_COMPLETE);
         return;
     }
-    UpdateCamera();
+    UpdateCamera(dt);
 }
 
 void UpdateTransition(float dt) {
@@ -206,7 +207,7 @@ void DrawGame() {
 
     DrawBackground(cameraX);
     Camera2D camera = {};
-    camera.target = Vector2{cameraX, 0};
+    camera.target = Vector2{floorf(cameraX), 0};   // whole pixels = no gaps between tiles
     camera.zoom = 1.0f;
     BeginMode2D(camera);
         DrawLevel(cameraX);

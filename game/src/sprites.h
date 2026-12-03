@@ -16,8 +16,9 @@ struct Animation {
     float anchorY;
 };
 
-// Loads a horizontal strip of square frames. A missing file is not an error.
-Animation LoadAnimation(const char *path, float fps);
+// Loads a horizontal strip of frames. A missing file is not an error.
+// frames = 0 means "square frames, count them for me".
+Animation LoadAnimation(const char *path, float fps, int frames = 0);
 
 // Moves the "feet" point if the art has empty space under or beside the character.
 void SetAnchor(Animation &anim, float x, float y);
