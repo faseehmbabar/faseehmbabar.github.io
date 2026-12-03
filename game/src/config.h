@@ -1,0 +1,69 @@
+// config.h
+// Every number you might want to tweak lives here, so the whole team
+// can tune the game without digging through the other files.
+#ifndef CONFIG_H
+#define CONFIG_H
+
+// ---------- Window ----------
+// The website canvas is 16:9, so the game is too. CSS scales it to fit the page.
+const int SCREEN_W = 960;
+const int SCREEN_H = 540;
+
+// ---------- Level grid ----------
+const int TILE_SIZE = 45;           // 540 / 45 = 12 rows, exactly one screen tall
+const int LEVEL_ROWS = 12;
+
+// ---------- Player physics (pixels and seconds) ----------
+const float GRAVITY        = 2200.0f;
+const float MAX_FALL_SPEED = 900.0f;
+const float WALK_SPEED     = 260.0f;
+const float JUMP_SPEED     = 820.0f;  // starting upward speed of a jump
+const float JUMP_CUT       = 0.45f;   // letting go of jump early keeps this much speed (short hops)
+const float COYOTE_TIME    = 0.10f;   // you can still jump this long after walking off a ledge
+const float STOMP_BOUNCE   = 560.0f;  // bounce after landing on an enemy
+
+// Player collision box (smaller than the picture so it feels fair)
+const float PLAYER_WIDTH = 28.0f;
+const float PLAYER_HEIGHT = 64.0f;
+const float PLAYER_SCALE = 1.5f;     // how much to enlarge the player sprites
+
+// ---------- Enemies ----------
+const int   MAX_ENEMIES   = 32;
+const float ENEMY_WIDTH       = 36.0f;
+const float ENEMY_HEIGHT       = 40.0f;
+const float ENEMY_SCALE   = 1.5f;
+const float ENEMY_SPEED   = 70.0f;   // patrol speed
+const float ENEMY_CHARGE  = 230.0f;  // speed while attacking
+const float ENEMY_SIGHT   = 170.0f;  // how close the player must be to trigger an attack
+const float ATTACK_TIME   = 0.7f;
+const float ATTACK_COOLDOWN = 1.2f;
+const float IDLE_TIME     = 0.8f;    // pause at each turn-around
+
+// ---------- Rules ----------
+const int START_LIVES  = 3;
+const int COIN_POINTS  = 10;
+const int ENEMY_POINTS = 50;
+
+// ---------- Doom fire transition ----------
+// One fire "pixel" is FIRE_PIXEL_SIZE screen pixels. 960 and 540 both divide
+// by 6, so the fire grid (160 x 90) covers the window exactly.
+const int FIRE_PIXEL_SIZE = 6;
+const int FIRE_WIDTH  = SCREEN_W / FIRE_PIXEL_SIZE;
+const int FIRE_HEIGHT = SCREEN_H / FIRE_PIXEL_SIZE;
+const int FIRE_MAX_INTENSITY = 37;  // hottest colour in the palette (white)
+const float FIRE_RISE_TIME = 1.1f;   // seconds the flames climb before the scene swaps
+
+// ---------- Art files (inside game/assets/) ----------
+// Character sheets are one horizontal strip of square frames.
+// Frame count is worked out automatically: image width / image height.
+#define ART_BACKGROUND   "assets/background.png"
+#define ART_TILE         "assets/tile.png"
+#define ART_TREE         "assets/tree.png"
+#define ART_PLAYER_IDLE  "assets/player-idle.png"
+#define ART_PLAYER_RUN   "assets/player-run.png"
+#define ART_PLAYER_JUMP  "assets/player-jump.png"
+#define ART_ENEMY_IDLE   "assets/enemy-idle.png"
+#define ART_ENEMY_RUN    "assets/enemy-run.png"
+#define ART_ENEMY_ATTACK "assets/enemy-attack.png"
+
+#endif

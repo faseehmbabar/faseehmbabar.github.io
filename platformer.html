@@ -5,17 +5,17 @@
 -->
 <html data-theme="dark">
 	<head>
-		<title>Thalion's Endless Run | Faseeh Babar</title>
+		<title>Thalion's Adventure | Faseeh Babar</title>
 		<meta charset="utf-8" />
 		<meta name="color-scheme" content="dark" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Play Thalion's endless-runner platform game in your browser." />
+		<meta name="description" content="A Mario-style platformer written in C++ with raylib, running in your browser." />
 		<meta name="author" content="Faseeh Babar" />
 		<link rel="icon" href="images/favicon.png" type="image/png" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 		<link rel="stylesheet" href="assets/css/theme-dark.css" />
-		<link rel="stylesheet" href="game-build/platformer.css" />
+		<link rel="stylesheet" href="assets/css/platformer.css" />
 	</head>
 	<body class="is-preload">
 		<div id="wrapper">
@@ -38,26 +38,29 @@
 			</nav>
 
 			<div id="main">
-				<section class="post runner-post">
+				<section class="post game-post">
 					<header class="major">
 						<span class="date">A C++ Browser Game</span>
-						<h1>Thalion's Endless Run</h1>
-						<p>Jump over the cacti, keep running, and see how far you can get.</p>
+						<h1>Thalion's Adventure</h1>
+						<p>Run, jump, stomp enemies, grab coins and reach the flag.</p>
 					</header>
 
-					<div class="runner-stage">
-						<canvas id="game-canvas" width="800" height="450" aria-label="Thalion's Endless Run game" tabindex="0"></canvas>
-						<div id="start-overlay" class="runner-start">
-							<p>Ready for a run?</p>
-							<button id="start-button" class="button primary" type="button">Start Game</button>
+					<div class="game-stage">
+						<canvas id="game-canvas" width="960" height="540" tabindex="0" aria-label="Thalion's Adventure game"></canvas>
+						<div id="game-overlay" class="game-overlay">
+							<p id="overlay-title" hidden></p>
+							<button id="game-button" class="button primary" type="button" disabled>Loading…</button>
 						</div>
 					</div>
-					<p id="game-status" class="runner-status" role="status">Loading the game…</p>
-					<p class="runner-controls"><strong>Controls:</strong> Space, W, or ↑ to jump. Press R or Enter after a collision to run again. A controller's lower face button also jumps.</p>
+					<p class="game-controls">
+						<strong>Move:</strong> ← → or A D &nbsp;·&nbsp;
+						<strong>Jump:</strong> Space, W or ↑ (hold to jump higher) &nbsp;·&nbsp;
+						<strong>Controller:</strong> D-pad / stick + ✕
+					</p>
 				</section>
 			</div>
 
-			<footer id="footer" class="runner-footer">
+			<footer id="footer" class="game-footer">
 				<section><p>Return to the <a href="index.html">home page</a> to explore more projects.</p></section>
 			</footer>
 			<div id="copyright">
@@ -66,79 +69,60 @@
 		</div>
 
 		<script>
+			// Connects the page to the C++ game (compiled to game/web/ by game/build.sh).
 			(function () {
-				const canvas = document.getElementById('game-canvas');
-				const overlay = document.getElementById('start-overlay');
-				const status = document.getElementById('game-status');
-				const startButton = document.getElementById('start-button');
-				const localArtPreview = new URLSearchParams(window.location.search).get('localArt') === '1';
-				const buildFolder = localArtPreview ? 'game-build-local' : 'game-build';
-				let ready = false;
-				let requested = false;
-				let loadFailed = false;
+				var canvas = document.getElementById('game-canvas');
+				var overlay = document.getElementById('game-overlay');
+				var title = document.getElementById('overlay-title');
+				var button = document.getElementById('game-button');
+
+				// The canvas already shows the title / game-over text, so `text` is only for errors.
+				function showOverlay(text, buttonText) {
+					title.textContent = text;
+					title.hidden = text === '';
+					button.textContent = buttonText;
+					overlay.classList.remove('is-hidden');
+				}
+
+				function fail(message) {
+					showOverlay(message, 'Unavailable');
+					button.disabled = true;
+				}
 
 				window.Module = {
 					canvas: canvas,
-					locateFile: function (path, prefix) {
-						// Emscripten requests its preload package from the page root.
-						if (path === 'game.data') return new URL(buildFolder + '/game.data', document.baseURI).href;
-						return (prefix || '') + path;
-					},
+					// game.wasm and game.data live next to game.js in game/web/
+					locateFile: function (path) { return 'game/web/' + path; },
 					onRuntimeInitialized: function () {
-						ready = true;
-						status.textContent = 'Ready. Start your run when you are.';
-						if (requested) startRun();
+						button.disabled = false;
+						button.textContent = 'Start Game';
 					},
-					onAbort: function () {
-							loadFailed = true;
-							startButton.disabled = true;
-							status.textContent = 'The game build failed to load. Run sh build-web.sh and see BUILD.md.';
-					}
+					onAbort: function () { fail('The game could not load.'); }
 				};
 
-				function startRun() {
-					if (!ready) return;
-					if (!Module._StartGame) {
-						loadFailed = true;
-						startButton.disabled = true;
-						status.textContent = 'StartGame is missing from the game build. Run sh build-web.sh.';
-						return;
-					}
-					Module._StartGame();
-					overlay.classList.add('is-hidden');
-					status.textContent = 'Starting run…';
-					canvas.focus({ preventScroll: true });
-				}
+				// The C++ code calls this (see TellWebPage in main.cpp).
+				window.onGameEvent = function (event) {
+					if (event === 1) overlay.classList.add('is-hidden');                 // playing
+					if (event === 2 || event === 3) showOverlay('', 'Play again');      // game over / level complete
+				};
 
-				startButton.addEventListener('click', function () {
-					if (loadFailed) return;
-					requested = true;
-					if (ready) startRun();
-					else status.textContent = 'The game is still loading…';
+				button.addEventListener('click', function () {
+					overlay.classList.add('is-hidden');
+					Module._StartGame();       // starts the Doom fire, then the level
+					canvas.focus({ preventScroll: true });
 				});
 				canvas.addEventListener('pointerdown', function () { canvas.focus({ preventScroll: true }); });
-				document.addEventListener('keydown', function (event) {
-					if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.code) &&
-						(document.activeElement === canvas || document.activeElement === startButton)) event.preventDefault();
+
+				// Stop arrow keys and Space from scrolling the page while playing.
+				window.addEventListener('keydown', function (e) {
+					var gameKeys = ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+					if (document.activeElement === canvas && gameKeys.indexOf(e.code) !== -1) e.preventDefault();
 				});
-				window.addEventListener('error', function (event) {
-					if (event.target && event.target.id === 'game-binary') {
-						loadFailed = true;
-						startButton.disabled = true;
-						status.textContent = 'Game JavaScript failed to load from ' + buildFolder + '/. Run sh build-web.sh.';
-					}
-				}, true);
-				window.setTimeout(function () {
-					if (!ready && !loadFailed) {
-						loadFailed = true;
-						startButton.disabled = true;
-						status.textContent = 'Game files did not finish loading from ' + buildFolder + '/. Run sh build-web.sh.';
-					}
-				}, 12000);
-				const gameScript = document.createElement('script');
-				gameScript.id = 'game-binary';
-				gameScript.src = buildFolder + '/game.js';
-				document.body.appendChild(gameScript);
+
+				var script = document.createElement('script');
+				script.src = 'game/web/game.js';
+				script.onerror = function () { fail('Game files are missing. Run game/build.sh.'); };
+				document.body.appendChild(script);
 			}());
 		</script>
 		<script src="assets/js/jquery.min.js"></script>
