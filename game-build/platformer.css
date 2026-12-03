@@ -1,0 +1,48 @@
+/* The rest of the page uses the site's Massively layout and dark theme. */
+.runner-post .major { margin-bottom: 2rem; }
+.runner-stage {
+	position: relative;
+	width: 100%;
+	overflow: hidden;
+	background: #13181f;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+}
+#game-canvas {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	outline: none;
+	touch-action: none;
+}
+.runner-start {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	background: rgba(9, 12, 15, 0.82);
+	transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.runner-start p {
+	margin: 0;
+	color: #fff;
+	font-family: "Source Sans Pro", Helvetica, sans-serif;
+	font-size: clamp(1.4rem, 4vw, 2.25rem);
+	font-weight: 900;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.runner-start.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.runner-start .button { cursor: pointer; }
+.runner-status { margin: 1rem 0 0.35rem; color: #aeb8b0; font-size: 0.9rem; text-align: center; }
+.runner-controls { margin: 0; color: #aeb8b0; font-size: 0.9rem; text-align: center; }
+.runner-controls strong { color: #dfe3e0; }
+.runner-footer { justify-content: center; padding: 1.5rem 2rem; }
+.runner-footer p { margin: 0; }
+@media screen and (max-width: 736px) {
+	.runner-post .major { margin-bottom: 1.5rem; }
+	.runner-footer { padding: 1.25rem; }
+}

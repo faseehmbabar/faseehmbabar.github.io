@@ -1,0 +1,136 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | Free for personal and commercial use under the CCA 3.0 license
+-->
+<html data-theme="dark">
+	<head>
+		<title>Thalion's Adventure | Faseeh Babar</title>
+		<meta charset="utf-8" />
+		<meta name="color-scheme" content="dark" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="A Mario-style platformer written in C++ with raylib, running in your browser." />
+		<meta name="author" content="Faseeh Babar" />
+		<link rel="icon" href="images/favicon.png" type="image/png" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<link rel="stylesheet" href="assets/css/theme-dark.css" />
+		<link rel="stylesheet" href="assets/css/platformer.css" />
+	</head>
+	<body class="is-preload">
+		<div id="wrapper">
+			<header id="header">
+				<a href="index.html" class="logo">Faseeh</a>
+			</header>
+
+			<nav id="nav">
+				<ul class="links">
+					<li><a href="index.html">Home</a></li>
+					<li><a href="about.html">About</a></li>
+					<li><a href="portfolio.html">Portfolio</a></li>
+					<li class="active"><a href="platformer.html">Game</a></li>
+				</ul>
+				<ul class="icons">
+					<li><a href="https://github.com/faseehmbabar" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+					<li><a href="https://discordapp.com/users/881889979343700059" class="icon brands fa-discord"><span class="label">Discord</span></a></li>
+					<li><a href="https://instagram.com/faseeh.m.babar" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+				</ul>
+			</nav>
+
+			<div id="main">
+				<section class="post game-post">
+					<header class="major">
+						<span class="date">A C++ Browser Game</span>
+						<h1>Thalion's Adventure</h1>
+						<p>Run, jump, stomp enemies, grab coins and reach the flag.</p>
+					</header>
+
+					<div class="game-stage">
+						<canvas id="game-canvas" width="960" height="540" tabindex="0" aria-label="Thalion's Adventure game"></canvas>
+						<div id="game-overlay" class="game-overlay">
+							<p id="overlay-title" hidden></p>
+							<button id="game-button" class="button primary" type="button" disabled>Loading…</button>
+						</div>
+					</div>
+					<p class="game-controls">
+						<strong>Move:</strong> ← → or A D &nbsp;·&nbsp;
+						<strong>Jump:</strong> Space, W or ↑ (hold to jump higher) &nbsp;·&nbsp;
+						<strong>Controller:</strong> D-pad / stick + ✕
+					</p>
+				</section>
+			</div>
+
+			<footer id="footer" class="game-footer">
+				<section><p>Return to the <a href="index.html">home page</a> to explore more projects.</p></section>
+			</footer>
+			<div id="copyright">
+				<ul><li>&copy; 2026 Faseeh M. Babar</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
+			</div>
+		</div>
+
+		<script>
+			// Connects the page to the C++ game (compiled to game/web/ by game/build.sh).
+			(function () {
+				var canvas = document.getElementById('game-canvas');
+				var overlay = document.getElementById('game-overlay');
+				var title = document.getElementById('overlay-title');
+				var button = document.getElementById('game-button');
+
+				// The canvas already shows the title / game-over text, so `text` is only for errors.
+				function showOverlay(text, buttonText) {
+					title.textContent = text;
+					title.hidden = text === '';
+					button.textContent = buttonText;
+					overlay.classList.remove('is-hidden');
+				}
+
+				function fail(message) {
+					showOverlay(message, 'Unavailable');
+					button.disabled = true;
+				}
+
+				window.Module = {
+					canvas: canvas,
+					// game.wasm and game.data live next to game.js in game/web/
+					locateFile: function (path) { return 'game/web/' + path; },
+					onRuntimeInitialized: function () {
+						button.disabled = false;
+						button.textContent = 'Start Game';
+					},
+					onAbort: function () { fail('The game could not load.'); }
+				};
+
+				// The C++ code calls this (see TellWebPage in main.cpp).
+				window.onGameEvent = function (event) {
+					if (event === 1) overlay.classList.add('is-hidden');                 // playing
+					if (event === 2 || event === 3) showOverlay('', 'Play again');      // game over / level complete
+				};
+
+				button.addEventListener('click', function () {
+					overlay.classList.add('is-hidden');
+					Module._StartGame();       // starts the Doom fire, then the level
+					canvas.focus({ preventScroll: true });
+				});
+				canvas.addEventListener('pointerdown', function () { canvas.focus({ preventScroll: true }); });
+
+				// Stop arrow keys and Space from scrolling the page while playing.
+				window.addEventListener('keydown', function (e) {
+					var gameKeys = ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+					if (document.activeElement === canvas && gameKeys.indexOf(e.code) !== -1) e.preventDefault();
+				});
+
+				var script = document.createElement('script');
+				script.src = 'game/web/game.js';
+				script.onerror = function () { fail('Game files are missing. Run game/build.sh.'); };
+				document.body.appendChild(script);
+			}());
+		</script>
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/jquery.scrollex.min.js"></script>
+		<script src="assets/js/jquery.scrolly.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+	</body>
+</html>
