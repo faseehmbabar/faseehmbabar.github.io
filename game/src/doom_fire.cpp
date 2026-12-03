@@ -66,7 +66,9 @@ void decreaseFireSource() {
         int currentIntensity = firePixelsArray[pixelIndex];
         if (currentIntensity > 0) {
             int decay = GetRandomValue(0, 14);
-            firePixelsArray[pixelIndex] = (currentIntensity - decay < 0) ? 0 : currentIntensity - decay;
+            int newIntensity = currentIntensity - decay;
+            if (newIntensity < 0) newIntensity = 0;
+            firePixelsArray[pixelIndex] = newIntensity;
         }
     }
 }

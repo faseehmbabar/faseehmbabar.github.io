@@ -78,8 +78,18 @@ bool ConfirmPressed() {
 
 // Moves `value` towards `target` by at most `step`.
 float MoveTowards(float value, float target, float step) {
-    if (value < target) return (value + step > target) ? target : value + step;
-    if (value > target) return (value - step < target) ? target : value - step;
+    if (value < target) {
+        value += step;
+        if (value > target) value = target;
+        return value;
+    }
+
+    if (value > target) {
+        value -= step;
+        if (value < target) value = target;
+        return value;
+    }
+
     return value;
 }
 

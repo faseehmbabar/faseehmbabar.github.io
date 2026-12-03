@@ -167,7 +167,11 @@ void UpdateGame(float dt) {
             dyingTimer -= dt;
             if (dyingTimer <= 0) {
                 lives--;
-                BeginFireTransition(lives > 0 ? RESPAWN : SHOW_GAME_OVER);
+                if (lives > 0) {
+                    BeginFireTransition(RESPAWN);
+                } else {
+                    BeginFireTransition(SHOW_GAME_OVER);
+                }
             }
             break;
 
