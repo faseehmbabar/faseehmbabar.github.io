@@ -6,7 +6,7 @@ Texture2D LoadOptionalTexture(const char *path) {
     Texture2D texture = {};
     if (FileExists(path)) {
         texture = LoadTexture(path);
-        // Pixel art should stay crisp when it is scaled up.
+        // Use nearest-pixel scaling so enlarged pixel art stays sharp.
         SetTextureFilter(texture, TEXTURE_FILTER_POINT);
     }
     return texture;
@@ -19,6 +19,7 @@ Animation LoadAnimation(const char *path, float fps, int frames) {
     anim.fps = fps;
     if (!anim.loaded) return anim;
 
+    // A sprite sheet is one row of pictures, so the image height is one frame.
     anim.frameH = anim.texture.height;
     if (frames > 0) {
         // We were told how many frames there are: 256 wide / 4 frames = 64 wide each.
@@ -45,6 +46,7 @@ void SetAnchor(Animation &anim, float x, float y) {
 }
 
 int LoopingFrame(const Animation &anim, float time) {
+	// Convert elapsed time to a frame number, then wrap back to frame zero.
     if (!anim.loaded) return 0;
     return (int)(time * anim.fps) % anim.frameCount;
 }
@@ -55,6 +57,7 @@ void DrawAnimation(const Animation &anim, int frame, float feetX, float feetY,
     if (frame < 0) frame = 0;
     if (frame >= anim.frameCount) frame = anim.frameCount - 1;
 
+    // 'source' selects one frame from the full sprite sheet.
     Rectangle source = {(float)(frame * anim.frameW), 0, (float)anim.frameW, (float)anim.frameH};
     float anchorX = anim.anchorX;
     if (facingLeft) {
@@ -62,6 +65,7 @@ void DrawAnimation(const Animation &anim, int frame, float feetX, float feetY,
         anchorX = anim.frameW - anim.anchorX;
     }
     // Whole-pixel positions keep the pixel art crisp while things move smoothly.
+    // 'dest' is where that frame appears after scaling it up for the game.
     Rectangle dest = {roundf(feetX - anchorX * scale), roundf(feetY - anim.anchorY * scale),
                       anim.frameW * scale, anim.frameH * scale};
     DrawTexturePro(anim.texture, source, dest, Vector2{0, 0}, 0.0f, tint);

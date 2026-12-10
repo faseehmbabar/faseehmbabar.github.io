@@ -4,6 +4,7 @@
 #include "sprites.h"
 #include <cmath>
 
+// The level has a fixed maximum number of enemies to keep storage simple.
 Enemy enemies[MAX_ENEMIES];
 int enemyCount = 0;
 
@@ -27,6 +28,7 @@ void UnloadEnemyArt() {
 }
 
 void ResetEnemies() {
+	// Recreate enemies from the spawn points found in the level map.
     enemyCount = enemySpawnCount;
     for (int i = 0; i < enemyCount; i++) {
         Enemy &e = enemies[i];
@@ -44,12 +46,14 @@ void ResetEnemies() {
 }
 
 void ChangeState(Enemy &e, EnemyState newState, float time) {
+	// Reset the animation when the behaviour changes.
     e.state = newState;
     e.stateTimer = time;
     e.animTime = 0;
 }
 
 void UpdateEnemies(float dt, Rectangle playerBox) {
+	// Compare each enemy with the player to decide when it should attack.
     float playerX = playerBox.x + playerBox.width / 2;
     float playerFeet = playerBox.y + playerBox.height;
 
@@ -83,7 +87,8 @@ void UpdateEnemies(float dt, Rectangle playerBox) {
             }
         }
 
-        e.velocity.y += GRAVITY * dt;
+		// Gravity also pulls enemies down if they walk off a platform.
+		e.velocity.y += GRAVITY * dt;
         if (e.velocity.y > MAX_FALL_SPEED) e.velocity.y = MAX_FALL_SPEED;
         bool hitWall;
         MoveAndCollide(e.box, e.velocity, dt, e.onGround, hitWall);
@@ -102,11 +107,13 @@ void UpdateEnemies(float dt, Rectangle playerBox) {
 }
 
 void StompEnemy(Enemy &enemy) {
+	// Keep the enemy for a moment so its small defeat effect can finish.
     enemy.alive = false;
     enemy.puffTimer = 0.3f;
 }
 
 void DrawEnemies() {
+	// Draw living enemies with their animation; stomped ones get a ring.
     for (int i = 0; i < enemyCount; i++) {
         const Enemy &e = enemies[i];
         float feetX = e.box.x + e.box.width / 2;

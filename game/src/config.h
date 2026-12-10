@@ -1,6 +1,6 @@
 // config.h
-// Every number you might want to tweak lives here, so the whole team
-// can tune the game without digging through the other files.
+// Game settings live in one place. For example, changing WALK_SPEED here
+// changes how fast the player moves everywhere in the game.
 #ifndef CONFIG_H
 #define CONFIG_H
 
@@ -13,7 +13,8 @@ const int SCREEN_H = 540;
 const int TILE_SIZE = 45;           // 540 / 45 = 12 rows, exactly one screen tall
 const int LEVEL_ROWS = 12;
 
-// ---------- Player physics (pixels and seconds) ----------
+// Physics values use pixels and seconds. Gravity is how much falling speed
+// increases each second. Speeds are measured in pixels per second.
 const float GRAVITY        = 2200.0f;
 const float MAX_FALL_SPEED = 900.0f;
 const float WALK_SPEED     = 320.0f;  // top running speed
@@ -25,15 +26,16 @@ const float JUMP_CUT       = 0.45f;   // letting go of jump early keeps this muc
 const float COYOTE_TIME    = 0.10f;   // you can still jump this long after walking off a ledge
 const float STOMP_BOUNCE   = 560.0f;  // bounce after landing on an enemy
 
-// Player collision box (smaller than the picture so it feels fair)
+// The collision box is the invisible rectangle used for walls and enemies.
+// It is smaller than the character picture so collisions feel fair.
 const float PLAYER_WIDTH = 28.0f;
 const float PLAYER_HEIGHT = 64.0f;
 const float PLAYER_SCALE = 1.5f;     // how much to enlarge the player sprites
 
-// ---------- Camera ----------
+// The camera follows the player. A larger smoothing value catches up faster.
 const float CAMERA_SMOOTHING = 10.0f; // higher = camera catches up faster
 
-// ---------- Enemies ----------
+// Enemies use these values for their size, patrol, and charge behaviour.
 const int   MAX_ENEMIES   = 32;
 const float ENEMY_WIDTH       = 36.0f;
 const float ENEMY_HEIGHT       = 40.0f;
@@ -50,7 +52,8 @@ const int START_LIVES  = 3;
 const int COIN_POINTS  = 10;
 const int ENEMY_POINTS = 50;
 
-// ---------- Doom fire transition ----------
+// The fire effect uses a small grid instead of one value per screen pixel.
+// FIRE_PIXEL_SIZE tells us how large each coloured fire square appears.
 // One fire "pixel" is FIRE_PIXEL_SIZE screen pixels. 960 and 540 both divide
 // by 6, so the fire grid (160 x 90) covers the window exactly.
 const int FIRE_PIXEL_SIZE = 6;
@@ -59,7 +62,8 @@ const int FIRE_HEIGHT = SCREEN_H / FIRE_PIXEL_SIZE;
 const int FIRE_MAX_INTENSITY = 37;  // hottest colour in the palette (white)
 const float FIRE_RISE_TIME = 1.1f;   // seconds the flames climb before the scene swaps
 
-// ---------- Art files (inside game/assets/) ----------
+// These paths point to pictures inside game/assets/. If a picture is missing,
+// the drawing code uses a simple placeholder shape instead.
 // Character sheets are one horizontal strip of frames. Square frames are counted
 // automatically (width / height); other sheets pass their frame count to LoadAnimation.
 // tile.png: one square tile, or a strip of square tiles where the LAST one is the

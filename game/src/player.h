@@ -1,17 +1,17 @@
-// player.h
+// Player data and the functions used by the rest of the game.
 #ifndef PLAYER_H
 #define PLAYER_H
 
 #include "raylib.h"
 
 struct Player {
-    Rectangle box;        // collision box in level pixels
-    Vector2 velocity;
-    bool onGround;
-    bool facingLeft;
-    float coyoteTimer;    // time left to jump after leaving a ledge
-    float previousBottom; // bottom of the box last frame (used to detect stomps)
-    float animTime;
+    Rectangle box;        // position and size of the invisible collision box
+    Vector2 velocity;     // horizontal and vertical speed
+    bool onGround;        // true after landing on a solid tile
+    bool facingLeft;      // tells the drawing code which way to flip the art
+    float coyoteTimer;    // small grace period for jumping after a ledge
+    float previousBottom; // old foot position, used to tell if a hit was a stomp
+    float animTime;       // seconds since the animation timer was reset
 };
 
 extern Player player;

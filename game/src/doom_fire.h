@@ -1,5 +1,4 @@
-// doom_fire.h
-// Our Doom fire effect (from doom.cpp), classic palette only, sized to cover the game window.
+// Public functions for the fire transition effect.
 #ifndef DOOM_FIRE_H
 #define DOOM_FIRE_H
 

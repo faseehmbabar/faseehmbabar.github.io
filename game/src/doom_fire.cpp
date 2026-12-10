@@ -11,6 +11,7 @@
 #include "config.h"
 #include "raylib.h"
 
+// Total number of small squares in the fire grid.
 const int NUMBER_OF_PIXELS = FIRE_WIDTH * FIRE_HEIGHT;
 
 // Classic Doom fire palette: index = heat, 0 (cold) ... 37 (white hot).
@@ -33,6 +34,7 @@ bool burning = false;
 float stepTimer = 0;
 
 void InitFire() {
+	// Start with a transparent texture so the level shows through cold areas.
     for (int i = 0; i < NUMBER_OF_PIXELS; i++) firePixelsArray[i] = 0;
     Image image = GenImageColor(FIRE_WIDTH, FIRE_HEIGHT, BLANK);
     fireTexture = LoadTextureFromImage(image);
@@ -50,6 +52,7 @@ void StartFire() {
         int pixelIndex = (NUMBER_OF_PIXELS - FIRE_WIDTH) + column;
         firePixelsArray[pixelIndex] = FIRE_MAX_INTENSITY;
     }
+    // Keep feeding heat into the bottom row until StopFireSource is called.
     sourceOn = true;
     burning = true;
     stepTimer = 0;
@@ -75,6 +78,7 @@ void decreaseFireSource() {
 
 // updateFireIntensityPerPixel() from doom.cpp
 void updateFireIntensityPerPixel(int currentPixelIndex) {
+	// Heat moves upward from the square below and cools as it travels.
     int belowPixelIndex = currentPixelIndex + FIRE_WIDTH;
     if (belowPixelIndex >= NUMBER_OF_PIXELS) return;
 
@@ -92,6 +96,7 @@ void updateFireIntensityPerPixel(int currentPixelIndex) {
 
 // calculateFirePropagation() from doom.cpp, plus a check whether anything is still hot.
 void calculateFirePropagation() {
+	// Update each square, then check whether any heat remains.
     for (int column = 0; column < FIRE_WIDTH; column++) {
         for (int row = 0; row < FIRE_HEIGHT; row++) {
             updateFireIntensityPerPixel(column + FIRE_WIDTH * row);
@@ -108,6 +113,7 @@ void calculateFirePropagation() {
 
 void UpdateFire(float dt) {
     if (!burning) return;
+    // Run the simulation at 60 updates per second, even if drawing is faster.
     const float STEP = 1.0f / 60.0f;
     stepTimer += dt;
     while (stepTimer >= STEP) {
@@ -125,6 +131,7 @@ void DrawFire() {
         fireColors[i] = FIRE_PALETTE[heat];
         if (heat < 8) fireColors[i].a = (unsigned char)(heat * 32);   // soft, smoky edges
     }
+    // Turn the heat numbers into colours and upload the grid to the GPU.
     UpdateTexture(fireTexture, fireColors);
     Rectangle source = {0, 0, (float)FIRE_WIDTH, (float)FIRE_HEIGHT};
     Rectangle dest = {0, 0, (float)(FIRE_WIDTH * FIRE_PIXEL_SIZE), (float)(FIRE_HEIGHT * FIRE_PIXEL_SIZE)};

@@ -5,7 +5,7 @@
 #include <cstring>
 
 // ---------------------------------------------------------------------------
-// LEVEL MAP - edit this to design your own level. Every row must be the same length.
+// LEVEL MAP - edit these rows to design the level. Keep every row the same length.
 //   #  ground (solid)          =  floating platform (solid)
 //   P  player start            E  enemy
 //   o  coin                    T  tree (decoration)
@@ -27,6 +27,7 @@ const char *LEVEL_MAP[LEVEL_ROWS] = {
     "############################...#########################....##########################...###################################################",
 };
 
+// The array has room for up to 400 map columns.
 const int MAX_COLS = 400;
 char grid[LEVEL_ROWS][MAX_COLS];   // working copy that changes while playing (coins vanish)
 int levelCols = 0;
@@ -56,6 +57,7 @@ void UnloadLevelArt() {
 }
 
 void ResetLevel() {
+	// Copy the original map. Coins disappear from this working copy when collected.
     levelCols = (int)strlen(LEVEL_MAP[0]);
     if (levelCols > MAX_COLS) levelCols = MAX_COLS;
     levelWidth = levelCols * TILE_SIZE;
@@ -82,7 +84,8 @@ void ResetLevel() {
 }
 
 char TileAt(int col, int row) {
-    if (row < 0 || row >= LEVEL_ROWS) return '.';    // open sky above, pits below
+	// Outside the top/bottom is empty; outside the left/right is a wall.
+	if (row < 0 || row >= LEVEL_ROWS) return '.';
     if (col < 0 || col >= levelCols) return '#';     // invisible walls at both ends
     return grid[row][col];
 }
@@ -94,6 +97,7 @@ bool IsSolidTile(int col, int row) {
 
 // Is any tile touched by this box solid? If so, report the first one found.
 bool BoxHitsSolid(Rectangle box, int &hitCol, int &hitRow) {
+	// Find the map cells under this box, then check those cells for walls.
     int left   = (int)floorf(box.x / TILE_SIZE);
     int right  = (int)floorf((box.x + box.width - 0.01f) / TILE_SIZE);
     int top    = (int)floorf(box.y / TILE_SIZE);
@@ -115,7 +119,8 @@ void MoveAndCollide(Rectangle &box, Vector2 &velocity, float dt, bool &onGround,
     onGround = false;
     hitWall = false;
 
-    // 1) Move sideways, then push back out of any wall.
+	// Move on one axis at a time so we know whether a wall or floor was hit.
+	// First move sideways, then push back out of any wall.
     box.x += velocity.x * dt;
     if (BoxHitsSolid(box, col, row)) {
         if (velocity.x > 0) box.x = col * TILE_SIZE - box.width;
@@ -124,7 +129,7 @@ void MoveAndCollide(Rectangle &box, Vector2 &velocity, float dt, bool &onGround,
         hitWall = true;
     }
 
-    // 2) Move up/down, then push back out of floor or ceiling.
+	// Next move vertically, then push out of a floor or ceiling.
     box.y += velocity.y * dt;
     if (BoxHitsSolid(box, col, row)) {
         if (velocity.y > 0) {
@@ -144,6 +149,7 @@ bool IsGroundBelow(float x, float feetY) {
 }
 
 int CollectCoins(Rectangle box) {
+	// Only check map cells touching the player, not every coin in the whole level.
     int collected = 0;
     int left   = (int)floorf(box.x / TILE_SIZE);
     int right  = (int)floorf((box.x + box.width) / TILE_SIZE);
@@ -186,7 +192,7 @@ void DrawBackground(float cameraX) {
         }
         return;
     }
-    // Placeholder sky and hills until background.png is added.
+    // If no background picture is available, draw a basic sky and repeating hills.
     DrawRectangleGradientV(0, 0, SCREEN_W, SCREEN_H, Color{92, 148, 252, 255}, Color{180, 214, 255, 255});
     float offset = fmodf(cameraX * 0.3f, 320.0f);
     for (float x = -offset - 160; x < SCREEN_W + 320; x += 320) {
@@ -244,7 +250,7 @@ void DrawTile(int col, int row, char c) {
 }
 
 void DrawLevel(float cameraX) {
-    // Only draw the columns that are on screen.
+    // Skip off-screen columns instead of drawing the entire long level each frame.
     int firstCol = (int)(cameraX / TILE_SIZE) - 2;
     int lastCol = (int)((cameraX + SCREEN_W) / TILE_SIZE) + 2;
     if (firstCol < 0) firstCol = 0;

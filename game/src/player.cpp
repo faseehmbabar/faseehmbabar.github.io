@@ -5,6 +5,7 @@
 #include "sprites.h"
 #include <cmath>
 
+// There is one player for the level, so other files can read this same value.
 Player player;
 
 Animation idleAnim;
@@ -17,6 +18,7 @@ const int JUMP_FIRST_FRAME = 2;
 const int JUMP_LAST_FRAME = 12;
 
 void LoadPlayerArt() {
+	// The idle sheet has non-square frames, so its frame count is given below.
     idleAnim = LoadAnimation(ART_PLAYER_IDLE, 6.0f, 4);   // 4 frames of 64x80
     runAnim = LoadAnimation(ART_PLAYER_RUN, 14.0f);
     jumpAnim = LoadAnimation(ART_PLAYER_JUMP, 0.0f);
@@ -33,6 +35,7 @@ void UnloadPlayerArt() {
 }
 
 void ResetPlayer(Vector2 feet) {
+	// The map stores the player's feet location; the box starts above that point.
     player.box = Rectangle{feet.x - PLAYER_WIDTH / 2, feet.y - PLAYER_HEIGHT, PLAYER_WIDTH, PLAYER_HEIGHT};
     player.velocity = Vector2{0, 0};
     player.onGround = true;
@@ -45,6 +48,7 @@ void ResetPlayer(Vector2 feet) {
 // ----------------------------- input -----------------------------
 
 float MoveInput() {
+	// Keyboard and controller input are added together, then limited to -1..1.
     float move = 0;
     if (IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_A)) move -= 1;
     if (IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D)) move += 1;
@@ -78,6 +82,7 @@ bool ConfirmPressed() {
 
 // Moves `value` towards `target` by at most `step`.
 float MoveTowards(float value, float target, float step) {
+	// This prevents the speed from jumping past the requested target.
     if (value < target) {
         value += step;
         if (value > target) value = target;
@@ -96,7 +101,7 @@ float MoveTowards(float value, float target, float step) {
 void UpdatePlayer(float dt) {
     player.previousBottom = player.box.y + player.box.height;
 
-    // Speed up and slow down quickly instead of starting/stopping instantly: feels smoother.
+	// Work out left/right speed. Air movement is weaker than ground movement.
     float move = MoveInput();
     float targetSpeed = move * WALK_SPEED;
     float accel;
@@ -107,7 +112,7 @@ void UpdatePlayer(float dt) {
     if (move < 0) player.facingLeft = true;
     if (move > 0) player.facingLeft = false;
 
-    // Coyote time: a short grace period to jump after running off an edge.
+	// Refresh the jump grace timer while grounded; count it down in the air.
     if (player.onGround) player.coyoteTimer = COYOTE_TIME;
     else player.coyoteTimer -= dt;
 
@@ -116,7 +121,7 @@ void UpdatePlayer(float dt) {
         player.coyoteTimer = 0;
         player.onGround = false;
     }
-    // Let go of jump early = smaller jump, like Mario.
+	// Releasing jump cuts the upward speed, giving a shorter jump.
     if (JumpReleased() && player.velocity.y < 0) player.velocity.y *= JUMP_CUT;
 
     player.velocity.y += GRAVITY * dt;
@@ -135,6 +140,7 @@ void BouncePlayer() {
 // ----------------------------- draw -----------------------------
 
 void DrawPlayer(Color tint) {
+	// Draw the sprite from its feet so it lines up with the collision box.
     float feetX = player.box.x + player.box.width / 2;
     float feetY = player.box.y + player.box.height;
     bool moving = fabsf(player.velocity.x) > 20.0f;

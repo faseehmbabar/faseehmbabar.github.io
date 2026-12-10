@@ -1,12 +1,11 @@
-// sprites.h
-// Loads sprite-sheet animations and draws one frame of them.
+// Animation information and helper functions for drawing sprite sheets.
 #ifndef SPRITES_H
 #define SPRITES_H
 
 #include "raylib.h"
 
 struct Animation {
-    Texture2D texture;
+    Texture2D texture; // the full image loaded by raylib
     bool loaded;       // false if the PNG was missing -> the game draws a placeholder
     int frameW;
     int frameH;

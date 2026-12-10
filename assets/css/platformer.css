@@ -1,5 +1,5 @@
-/* Game page. Everything else comes from the site's Massively theme. */
-.game-post .major { margin-bottom: 2rem; }
+/* Compact project page styles. */
+.game-post .major { margin-bottom: 1rem; }
 
 .game-stage {
 	position: relative;
@@ -8,13 +8,12 @@
 	border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-/* The game draws at 960x540; CSS scales it to the page width and keeps 16:9. */
 #game-canvas {
 	display: block;
 	width: 100%;
 	height: auto;
 	aspect-ratio: 16 / 9;
-	image-rendering: pixelated;   /* crisp pixel art when scaled */
+	image-rendering: pixelated;
 	outline: none;
 	touch-action: none;
 }
@@ -26,24 +25,76 @@
 	flex-direction: column;
 	align-items: center;
 	justify-content: flex-end;
-	gap: 1rem;
-	padding-bottom: 12%;
-	transition: opacity 0.25s ease, visibility 0.25s ease;
+	gap: .75rem;
+	padding-bottom: 10%;
+	transition: opacity .25s ease, visibility .25s ease;
 }
 .game-overlay p {
 	margin: 0;
 	color: #fff;
-	font-weight: 900;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-	text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
-	font-size: clamp(1rem, 3vw, 1.6rem);
+	font-weight: 700;
+	text-shadow: 0 2px 6px rgba(0, 0, 0, .8);
+	font-size: clamp(1rem, 3vw, 1.5rem);
 }
 .game-overlay.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 .game-overlay .button { cursor: pointer; }
 
-.game-controls { margin: 1rem 0 0; color: #aeb8b0; font-size: 0.9rem; text-align: center; }
+.game-controls {
+	margin: .65rem 0 0;
+	color: #aeb8b0;
+	font-size: .8rem;
+	text-align: center;
+}
 .game-controls strong { color: #dfe3e0; }
+
+.project-info {
+	max-width: 52rem;
+	margin: 1.5rem auto 0;
+}
+.team-list {
+	display: flex;
+	justify-content: center;
+	gap: 2rem;
+	padding: 0 0 1.1rem;
+	border-bottom: 1px solid rgba(255, 255, 255, .14);
+}
+.team-member {
+	display: flex;
+	align-items: center;
+	gap: .6rem;
+	margin: 0;
+}
+.team-avatar {
+	display: block;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 50%;
+	object-fit: cover;
+	background: #26332b;
+}
+.team-initials {
+	display: grid;
+	place-items: center;
+	color: #dfe3e0;
+	font-size: .8rem;
+	font-weight: 700;
+}
+.team-member figcaption strong { color: #dfe3e0; font-size: .85rem; }
+.project-section { margin-top: 1.35rem; }
+.project-section h2 { margin: 0 0 .45rem; font-size: 1.15rem; }
+.project-section p { margin: 0; color: #c5cbc6; font-size: .92rem; }
+.project-details { margin: 0; padding-left: 1.2rem; color: #c5cbc6; font-size: .88rem; }
+.project-details li { margin: 0 0 .45rem; padding-left: .15rem; }
+.project-details li:last-child { margin-bottom: 0; }
+.project-details strong { color: #dfe3e0; }
 
 .game-footer { justify-content: center; padding: 1.5rem 2rem; }
 .game-footer p { margin: 0; }
+
+@media screen and (max-width: 736px) {
+	.project-info { margin-top: 1.1rem; }
+	.project-details { font-size: .84rem; }
+	.team-list { gap: 1.1rem; }
+	.team-member { gap: .45rem; }
+	.team-avatar { width: 2.2rem; height: 2.2rem; }
+}

@@ -9,12 +9,12 @@
 enum EnemyState { ENEMY_IDLE, ENEMY_RUN, ENEMY_ATTACK };
 
 struct Enemy {
-    Rectangle box;
-    Vector2 velocity;
-    bool alive;
-    bool onGround;
-    bool facingLeft;
-    EnemyState state;
+	Rectangle box;        // invisible rectangle used for collisions
+	Vector2 velocity;     // how far it moves each second
+	bool alive;            // stomped enemies stop moving and drawing
+	bool onGround;         // used to check for a ledge
+	bool facingLeft;       // movement and sprite direction
+	EnemyState state;      // pause, patrol, or charge
     float stateTimer;     // counts down while idling or attacking
     float cooldown;       // time before it may attack again
     float animTime;

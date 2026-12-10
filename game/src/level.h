@@ -1,5 +1,5 @@
-// level.h
-// The level is drawn as text in level.cpp. Each character is one 45x45 tile.
+// Functions and shared values for the level.
+// The map in level.cpp uses one character for each 45-by-45 tile.
 #ifndef LEVEL_H
 #define LEVEL_H
 
@@ -19,7 +19,7 @@ void ResetLevel();
 
 bool IsSolidTile(int col, int row);
 
-// Moves a box by velocity * dt and stops it at solid tiles.
+// Move a box by speed * time, then push it out if it entered a solid tile.
 // onGround becomes true when the box lands on something; hitWall when it bumps sideways.
 void MoveAndCollide(Rectangle &box, Vector2 &velocity, float dt, bool &onGround, bool &hitWall);
 
