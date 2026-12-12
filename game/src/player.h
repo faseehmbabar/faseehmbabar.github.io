@@ -23,8 +23,4 @@ void UpdatePlayer(float dt);              // reads input, applies physics and co
 void BouncePlayer();                      // small hop after stomping an enemy
 void DrawPlayer(Color tint);
 
-// Input helpers (keyboard + controller), also used by main.cpp
-bool JumpPressed();
-bool ConfirmPressed();                    // Enter / R / controller Start: start or retry
-
 #endif

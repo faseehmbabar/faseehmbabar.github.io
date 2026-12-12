@@ -6,6 +6,8 @@
 /raylib/
 /.emscripten_cache/
 /game-build-local/
+/game/raylib/
+/game/raylib-build/
 /private-assets/
 assets/sprites/**
 !assets/sprites/README.md

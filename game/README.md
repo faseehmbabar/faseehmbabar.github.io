@@ -43,6 +43,14 @@ g++ -std=c++11 src/*.cpp -o thalion $(pkg-config --cflags --libs raylib) && ./th
 
 On the desktop, press Enter to start, because there is no HTML button.
 
+## Controls
+
+- **Keyboard:** Left/Right arrows or A/D to move; Space, W or Up to jump. Enter or R starts or restarts.
+- **Controller:** Use the D-pad or left stick to move, the bottom face button (A on Xbox / Cross on PlayStation) to jump, and Start/Menu to begin or retry. Raylib handles the common controller button layouts; the game checks all four controller slots.
+- **Phone or tablet:** The page shows left, right, and jump buttons on touch screens. These use the browser's built-in pointer events and do not need another library.
+
+Keyboard and controller input are in `src/input.cpp`. The game website's touch buttons call the same input code.
+
 ## Adding your art
 
 Put PNGs in `game/assets/` with these exact names. A missing file is not an error: the game draws a placeholder shape instead.
@@ -81,7 +89,8 @@ Every row must be the same length. To make a pit, leave a gap in the bottom two 
 |---|---|
 | `config.h` | All tunable numbers: speeds, gravity, sizes, file names |
 | `main.cpp` | Game states, Doom-fire transitions, HUD, main loop, link to the web page |
-| `player.cpp` | Input, jumping, player animation |
+| `input.cpp` | Keyboard, controller, and touch input |
+| `player.cpp` | Player movement, jumping, and animation |
 | `enemy.cpp` | Enemy AI (idle → run → attack) and enemy animation |
 | `level.cpp` | Level map, tile collisions, coins, flag, background and trees |
 | `doom_fire.cpp` | The Doom fire from our `doom.cpp`, classic palette only |

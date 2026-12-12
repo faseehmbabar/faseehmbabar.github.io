@@ -51,11 +51,19 @@
 							<p id="overlay-title" hidden></p>
 							<button id="game-button" class="button primary" type="button" disabled>Loading…</button>
 						</div>
+						<div id="touch-pad" class="touch-pad" aria-label="Touch controls">
+							<div class="touch-direction">
+								<button class="touch-button" type="button" data-control="left" aria-label="Move left">←</button>
+								<button class="touch-button" type="button" data-control="right" aria-label="Move right">→</button>
+							</div>
+							<button class="touch-button touch-jump" type="button" data-control="jump" aria-label="Jump">Jump</button>
+						</div>
 					</div>
 					<p class="game-controls">
 						<strong>Move:</strong> ← → or A D &nbsp;·&nbsp;
 						<strong>Jump:</strong> Space, W or ↑ (hold to jump higher) &nbsp;·&nbsp;
-						<strong>Controller:</strong> D-pad / stick + ✕
+						<strong>Controller:</strong> D-pad / stick + A or Cross &nbsp;·&nbsp;
+						<strong>Touch:</strong> on-screen buttons on phones and tablets
 					</p>
 				</section>
 			</div>
@@ -75,6 +83,33 @@
 				var overlay = document.getElementById('game-overlay');
 				var title = document.getElementById('overlay-title');
 				var button = document.getElementById('game-button');
+				var touchState = { left: false, right: false, jump: false };
+
+				// Send held touch buttons to the same C++ input used by keyboards and controllers.
+				function sendTouchInput() {
+					if (window.Module && Module._SetTouchButtons) {
+						Module._SetTouchButtons(touchState.left, touchState.right, touchState.jump);
+					}
+				}
+
+				document.querySelectorAll('.touch-button').forEach(function (touchButton) {
+					var control = touchButton.dataset.control;
+					function releaseTouch(e) {
+						e.preventDefault();
+						touchState[control] = false;
+						sendTouchInput();
+					}
+					touchButton.addEventListener('pointerdown', function (e) {
+						e.preventDefault();
+						touchButton.setPointerCapture(e.pointerId);
+						touchState[control] = true;
+						sendTouchInput();
+					});
+					touchButton.addEventListener('pointerup', releaseTouch);
+					touchButton.addEventListener('pointercancel', releaseTouch);
+					touchButton.addEventListener('lostpointercapture', releaseTouch);
+					touchButton.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+				});
 
 				// The canvas already shows the title / game-over text, so `text` is only for errors.
 				function showOverlay(text, buttonText) {
@@ -96,6 +131,7 @@
 					onRuntimeInitialized: function () {
 						button.disabled = false;
 						button.textContent = 'Start Game';
+						sendTouchInput();
 					},
 					onAbort: function () { fail('The game could not load.'); }
 				};

@@ -4,6 +4,7 @@
 #include "config.h"
 #include "level.h"
 #include "player.h"
+#include "input.h"
 #include "enemy.h"
 #include "doom_fire.h"
 #include <cmath>

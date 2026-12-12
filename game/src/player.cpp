@@ -1,6 +1,7 @@
 // player.cpp
 #include "player.h"
 #include "config.h"
+#include "input.h"
 #include "level.h"
 #include "sprites.h"
 #include <cmath>
@@ -43,39 +44,6 @@ void ResetPlayer(Vector2 feet) {
     player.coyoteTimer = 0;
     player.previousBottom = feet.y;
     player.animTime = 0;
-}
-
-// ----------------------------- input -----------------------------
-
-float MoveInput() {
-	// Keyboard and controller input are added together, then limited to -1..1.
-    float move = 0;
-    if (IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_A)) move -= 1;
-    if (IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D)) move += 1;
-    if (IsGamepadAvailable(0)) {
-        if (IsGamepadButtonDown(0, GAMEPAD_BUTTON_LEFT_FACE_LEFT)) move -= 1;
-        if (IsGamepadButtonDown(0, GAMEPAD_BUTTON_LEFT_FACE_RIGHT)) move += 1;
-        float stick = GetGamepadAxisMovement(0, GAMEPAD_AXIS_LEFT_X);
-        if (fabsf(stick) > 0.3f) move += stick;
-    }
-    if (move > 1) move = 1;
-    if (move < -1) move = -1;
-    return move;
-}
-
-bool JumpPressed() {
-    if (IsKeyPressed(KEY_SPACE) || IsKeyPressed(KEY_W) || IsKeyPressed(KEY_UP)) return true;
-    return IsGamepadAvailable(0) && IsGamepadButtonPressed(0, GAMEPAD_BUTTON_RIGHT_FACE_DOWN);
-}
-
-bool JumpReleased() {
-    if (IsKeyReleased(KEY_SPACE) || IsKeyReleased(KEY_W) || IsKeyReleased(KEY_UP)) return true;
-    return IsGamepadAvailable(0) && IsGamepadButtonReleased(0, GAMEPAD_BUTTON_RIGHT_FACE_DOWN);
-}
-
-bool ConfirmPressed() {
-    if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_R)) return true;
-    return IsGamepadAvailable(0) && IsGamepadButtonPressed(0, GAMEPAD_BUTTON_MIDDLE_RIGHT);
 }
 
 // ----------------------------- update -----------------------------

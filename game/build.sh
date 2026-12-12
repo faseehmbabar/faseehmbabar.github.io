@@ -13,8 +13,12 @@ GAME_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 RAYLIB_SRC="$GAME_DIR/raylib"
 RAYLIB_BUILD="$GAME_DIR/raylib-build"
 RAYLIB_LIB="$RAYLIB_BUILD/raylib/libraylib.a"
-# A short cache path avoids an Emscripten bug with long macOS temp folders.
-export EM_CACHE="${EM_CACHE:-/tmp/emscripten-cache}"
+# Use a short, real path for Emscripten's cache. On macOS /tmp is a symlink to
+# /private/tmp; using its real path avoids broken relative paths in Emscripten.
+if [ -z "${EM_CACHE:-}" ]; then
+	EM_CACHE="$(CDPATH= cd -- /tmp && pwd -P)/emscripten-cache"
+fi
+export EM_CACHE
 
 if ! command -v emcc >/dev/null 2>&1; then
 	echo "Emscripten (emcc) not found. Install it with: brew install emscripten"
@@ -44,7 +48,7 @@ emcc src/*.cpp -o web/game.js \
 	-Isrc -I"$RAYLIB_SRC/src" "$RAYLIB_LIB" \
 	-DPLATFORM_WEB -O2 \
 	-sUSE_GLFW=3 -sALLOW_MEMORY_GROWTH=1 \
-	-sEXPORTED_FUNCTIONS='["_main","_StartGame"]' \
+	-sEXPORTED_FUNCTIONS='["_main","_StartGame","_SetTouchButtons"]' \
 	--preload-file assets@/assets
 
 echo "Done: game/web/ is ready. Test with: python3 -m http.server 8000  ->  http://localhost:8000/platformer.html"
