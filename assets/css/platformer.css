@@ -42,13 +42,23 @@
 .touch-pad { display: none; }
 
 .game-controls {
-	margin: .65rem 0 0;
+	width: min(100%, 23rem);
+	margin: .65rem auto 0;
 	color: #aeb8b0;
 	font-size: .8rem;
-	text-align: center;
+	text-align: left;
 }
+.game-controls h2 { margin: 0 0 .35rem; font-size: 1rem; }
+.game-controls ul { margin: 0; padding-left: 1.15rem; }
+.game-controls li { margin: 0 0 .18rem; }
 .game-controls strong { color: #dfe3e0; }
 
+.project-writeup {
+	max-width: 52rem;
+	margin: 1.7rem auto 0;
+	padding-top: 1.35rem;
+	border-top: 1px solid rgba(255, 255, 255, .14);
+}
 .project-info {
 	max-width: 52rem;
 	margin: 1.5rem auto 0;
@@ -84,6 +94,7 @@
 .team-member figcaption strong { color: #dfe3e0; font-size: .85rem; }
 .project-section { margin-top: 1.35rem; }
 .project-section h2 { margin: 0 0 .45rem; font-size: 1.15rem; }
+.project-section h3 { margin: 1rem 0 .4rem; font-size: .95rem; }
 .project-section p { margin: 0; color: #c5cbc6; font-size: .92rem; }
 .project-details { margin: 0; padding-left: 1.2rem; color: #c5cbc6; font-size: .88rem; }
 .project-details li { margin: 0 0 .45rem; padding-left: .15rem; }
@@ -94,6 +105,7 @@
 .game-footer p { margin: 0; }
 
 @media screen and (max-width: 736px) {
+	.project-writeup { margin-top: 1.35rem; padding-top: 1rem; }
 	.project-info { margin-top: 1.1rem; }
 	.project-details { font-size: .84rem; }
 	.team-list { gap: 1.1rem; }
