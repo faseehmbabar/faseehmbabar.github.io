@@ -1,8 +1,4 @@
 <!DOCTYPE HTML>
-<!--
-	Massively by HTML5 UP
-	html5up.net | Free for personal and commercial use under the CCA 3.0 license
--->
 <html data-theme="dark">
 	<head>
 		<title>Thalion's Adventure | Faseeh Babar</title>
@@ -105,16 +101,6 @@
 								<li><strong>Background and camera:</strong> The camera follows the player through the long level. The background scrolls more slowly than the level to create a parallax effect.</li>
 								<li><strong>Fire transition:</strong> A small grid of heat values and a colour palette create a Doom-style fire effect. It covers the screen when a game starts, the player respawns, or the game-over screen appears; the scene changes behind the flames.</li>
 								<li><strong>Game states and display:</strong> The main loop handles the title screen, playing, dying, transitions, game over, and level completion. During play, the HUD shows lives, coins, and score.</li>
-							</ul>
-
-							<h3>How the code is organized</h3>
-							<ul class="project-details">
-								<li><strong><code>main.cpp</code>:</strong> Starts raylib, loads the game resources, runs the game loop, updates the score and lives, and draws the HUD and screens.</li>
-								<li><strong><code>input.cpp</code>:</strong> Reads keyboard and controller input. The webpage sends its touch-button states into this same input code.</li>
-								<li><strong><code>player.cpp</code> and <code>enemy.cpp</code>:</strong> Update the player and enemy movement, behaviour, collisions, and animations.</li>
-								<li><strong><code>level.cpp</code>:</strong> Stores the map, resets coins and enemies, checks tile collisions, and draws the level, background, coins, trees, and flag.</li>
-								<li><strong><code>sprites.cpp</code> and <code>doom_fire.cpp</code>:</strong> Load and draw sprite-sheet frames, and run the fire transition effect.</li>
-								<li><strong><code>config.h</code>:</strong> Keeps shared values such as screen size, movement speeds, gravity, lives, points, and art file names.</li>
 							</ul>
 
 							<h3>Input implementation</h3>

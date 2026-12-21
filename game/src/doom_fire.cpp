@@ -11,6 +11,8 @@
 #include "config.h"
 #include "raylib.h"
 
+
+
 // Total number of small squares in the fire grid.
 const int NUMBER_OF_PIXELS = FIRE_WIDTH * FIRE_HEIGHT;
 
