@@ -31,3 +31,6 @@ game-build/*.data
 
 # Keep game-build/game.js, game-build/game.wasm, and game-build/game.data
 # tracked: GitHub Pages needs these compiled browser files to run the game.
+game/raylib/
+game/raylib-build/
+.vscode/
