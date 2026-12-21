@@ -10,7 +10,7 @@
 
 	#wrapper {
 		background-color: #17351a;
-		background-image: url("../../images/overlay.png"), linear-gradient(135deg, #0b2514 0%, #17351a 55%, #2b8f2f 100%);
+		background-image: url("../../images/overlay.webp"), linear-gradient(135deg, #0b2514 0%, #17351a 55%, #2b8f2f 100%);
 		background-size: auto,								auto,														100% auto;
 		background-position: center,								center,														top center;
 		background-repeat: repeat,								no-repeat,													no-repeat;
