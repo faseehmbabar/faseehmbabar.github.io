@@ -1,0 +1,106 @@
+/* magic.css - my additions on top of the Massively theme.
+   1. Water buttons  2. Splash  3. Intro line
+   4. Author and developer section  5. Bookshelf  6. Folders */
+
+/* ---------- 1. Water buttons ----------
+   The water is two wave pictures sitting below the button.
+   On hover they rise. They slide sideways so the surface moves. */
+.button, input[type="submit"] {
+	background-image:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='140'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='60' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%2352e05a'/%3E%3Cstop offset='1' stop-color='%23138a2a'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' d='M0 10Q20-2 40 10T80 10V140H0Z'/%3E%3C/svg%3E"),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='140'%3E%3Cpath fill='%2385f27a' fill-opacity='.5' d='M0 10Q15 20 30 10T60 10V140H0Z'/%3E%3C/svg%3E");
+	background-repeat: repeat-x;
+	background-size: 80px 140px, 60px 140px;
+	background-position: 0 90px, 0 90px;
+	animation: flow 1.6s linear infinite;
+	transition: background-position-y .7s ease, color .3s ease, transform .1s ease !important;
+}
+.button:hover, .button:focus-visible, input[type="submit"]:hover {
+	background-position-y: 3px, -3px;
+}
+html[data-theme="dark"] .button:hover,
+html[data-theme="dark"] .button:focus-visible,
+html[data-theme="dark"] input[type="submit"]:hover,
+html[data-theme="dark"] #intro .button:hover {
+	color: #04210a !important;
+}
+.button:active { transform: scale(.94); }
+.button:disabled { background-image: none; }
+@keyframes flow {
+	from { background-position-x: 0, 0; }
+	to   { background-position-x: 80px, -60px; }
+}
+
+/* ---------- 2. Splash ---------- */
+.drop, .ring { position: fixed; z-index: 100000; pointer-events: none; border-radius: 50%; }
+.drop { background: radial-gradient(circle at 35% 30%, #c9ffc2, #23b233 70%); animation: drop .65s ease-out forwards; }
+.ring { width: 20px; height: 20px; margin: -10px; border: 3px solid #6ff066; animation: ring .5s ease-out forwards; }
+@keyframes drop {
+	45%  { transform: translate(calc(var(--dx) * .65), var(--up)) scale(1); }
+	100% { transform: translate(var(--dx), 50px) scale(.3); opacity: 0; }
+}
+@keyframes ring { to { transform: scale(7); opacity: 0; } }
+
+/* ---------- 3. Intro line ---------- */
+#intro .typed { font-family: "Courier New", monospace; text-transform: none; min-height: 2em; color: #9dff94; margin-bottom: 1.5rem; }
+#intro .typed::after { content: "▍"; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- 4. Author and developer ---------- */
+.duo { text-align: center; }
+.sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; margin-bottom: 2rem; text-align: left; }
+.page-sheet, .editor { border-radius: 4px; padding: 2rem; min-height: 17rem; margin: 0; }
+.page-sheet { background: #ece5d3; color: #2b2620; font-family: "Merriweather", Georgia, serif; box-shadow: 8px 8px 0 #2f3a34; }
+.page-sheet p:first-of-type::first-letter { float: left; font-size: 3.4rem; line-height: 1; padding-right: .5rem; color: #1f6b2a; }
+html[data-theme="dark"] #main .page-sheet h3 { color: #2b2620; }
+.editor { background: #0b0f10; border: 1px solid #2f3a34; box-shadow: 8px 8px 0 #2f3a34; overflow-x: auto; font: .85rem/1.8 "Courier New", monospace; color: #dfe3e0; white-space: pre; }
+.editor .key { color: #6fc3ff; }
+.editor .text { color: #e8c170; }
+.editor .note { color: #6c8a70; }
+
+/* ---------- 5. Bookshelf ---------- */
+.shelf { display: flex; justify-content: center; align-items: flex-end; gap: 6px; min-height: 19rem; padding: 0 .5rem; border-bottom: 12px solid #3b2a1c; margin: 2rem 0 3rem; perspective: 1000px; }
+html[data-theme="dark"] #main .shelf a.book { position: relative; flex: 0 0 auto; width: 3.4rem; height: 17rem; border: 0; color: #fff; transition: width .5s ease; transform-style: preserve-3d; }
+.book .spine, .book .cover { position: absolute; top: 0; height: 100%; transform-origin: left center; transition: transform .5s ease, left .5s ease, opacity .5s ease; overflow: hidden; }
+.book .spine { left: 0; width: 3.4rem; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; background: var(--paint); box-shadow: inset 4px 0 8px rgba(255,255,255,.12), inset -5px 0 10px rgba(0,0,0,.5); font: 700 .85rem "Merriweather", Georgia, serif; letter-spacing: .08em; }
+.book .cover { left: 3.4rem; width: 11rem; opacity: 0; transform: rotateY(90deg); background: var(--paint); display: flex; flex-direction: column; justify-content: center; text-align: center; font: 700 1.1rem/1.5 "Merriweather", Georgia, serif; box-shadow: 8px 8px 20px rgba(0,0,0,.5); }
+.book .cover img { width: 100%; height: 100%; object-fit: cover; }
+.book .cover small { display: block; font-weight: 300; font-size: .75rem; padding: .5rem; }
+html[data-theme="dark"] #main .shelf a.book.is-open { width: 11rem; }
+.book.is-open .spine { transform: rotateY(-90deg); opacity: 0; }
+.book.is-open .cover { left: 0; opacity: 1; transform: rotateY(0); }
+
+/* ---------- 6. Folders ---------- */
+.folders { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem 6rem; padding-top: 9rem; margin-bottom: 3rem; }
+.folder-wrap { width: 20rem; max-width: 100%; display: flex; flex-direction: column; align-items: center; }
+.folder { position: relative; width: 12rem; height: 8.5rem; margin-top: 1rem; background: #187636; border-radius: 0 10px 10px 10px; transition: transform .3s ease; }
+.folder::before { content: ""; position: absolute; left: 0; bottom: 100%; width: 40%; height: 1rem; background: #187636; border-radius: 8px 8px 0 0; }
+.folder:hover { transform: translateY(-6px); }
+html[data-theme="dark"] #main .folder a.paper { position: absolute; left: 50%; bottom: 10px; z-index: 1; width: 7rem; height: 6.5rem; margin-left: -3.5rem; padding: 5px; background: #f3f1ea; color: #222; border: 0; border-radius: 6px; font: 700 .68rem/1.3 "Source Sans Pro", sans-serif; text-align: center; transition: transform .35s ease; }
+.paper img { display: block; width: 100%; height: 3.9rem; object-fit: cover; border-radius: 3px; margin-bottom: 4px; }
+html[data-theme="dark"] #main .folder button.flap { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 6px 10px 10px 10px; background: linear-gradient(#3fd946, #24a335); box-shadow: none; color: #04210a !important; font-size: .9rem; transform-origin: bottom; transition: transform .35s ease; cursor: pointer; }
+/* open: the flap tips forward and the papers fly out. --mx and --my come from the mouse */
+.folder.is-open button.flap { transform: perspective(500px) rotateX(-35deg); }
+html[data-theme="dark"] #main .folder.is-open a.paper:nth-of-type(1) { transform: translate(calc(-95% + var(--mx, 0px)), calc(-115% + var(--my, 0px))) rotate(-12deg); }
+html[data-theme="dark"] #main .folder.is-open a.paper:nth-of-type(2) { transform: translate(var(--mx, 0px), calc(-140% + var(--my, 0px))) rotate(2deg); }
+html[data-theme="dark"] #main .folder.is-open a.paper:nth-of-type(3) { transform: translate(calc(95% + var(--mx, 0px)), calc(-115% + var(--my, 0px))) rotate(13deg); }
+html[data-theme="dark"] #main .folder.is-open a.paper:hover { z-index: 3; outline: 3px solid #3fd946; }
+
+@media screen and (max-width: 736px) {
+	.sides { grid-template-columns: minmax(0, 1fr); }
+	.page-sheet, .editor { padding: 1.25rem; min-height: 0; }
+	.editor { font-size: .75rem; }
+	html[data-theme="dark"] #main .folder a.paper { width: 5.6rem; margin-left: -2.8rem; }
+	.shelf .book .cover { width: 9rem; }
+	html[data-theme="dark"] #main .shelf a.book.is-open { width: 9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.button, input[type="submit"], #intro .typed::after { animation: none; }
+}
+
+/* the bold labels on the book page were too dark to read */
+html[data-theme="dark"] #main strong { color: #fff; }
+
+/* the filled button had green text on green */
+html[data-theme="dark"] .button.primary { color: #04210a !important; }
+html[data-theme="dark"] .button.primary:not(:disabled) { background-color: #3fd946; }

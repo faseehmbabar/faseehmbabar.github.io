@@ -1,24 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-    <url>
-        <loc>https://faseehmbabar.github.io/</loc>
-    </url>
-
-    <url>
-        <loc>https://faseehmbabar.github.io/portfolio.html</loc>
-    </url>
-
-    <url>
-        <loc>https://faseehmbabar.github.io/about.html</loc>
-    </url>
-
-    <url>
-        <loc>https://faseehmbabar.github.io/books.html</loc>
-    </url>
-
-    <url>
-        <loc>https://faseehmbabar.github.io/photography.html</loc>
-    </url>
-
+    <url><loc>https://faseehmbabar.github.io/</loc></url>
+    <url><loc>https://faseehmbabar.github.io/about.html</loc></url>
+    <url><loc>https://faseehmbabar.github.io/books.html</loc></url>
+    <url><loc>https://faseehmbabar.github.io/projects.html</loc></url>
+    <url><loc>https://faseehmbabar.github.io/portfolio.html</loc></url>
+    <url><loc>https://faseehmbabar.github.io/photography.html</loc></url>
+    <url><loc>https://faseehmbabar.github.io/platformer.html</loc></url>
+    <url><loc>https://faseehmbabar.github.io/lucid-dreaming.html</loc></url>
 </urlset>
