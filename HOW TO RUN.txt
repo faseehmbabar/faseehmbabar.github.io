@@ -1,0 +1,7 @@
+HOW TO RUN
+
+Unzip, open the faseeh-website folder, then:
+  Mac: double-click "Start website.command"
+  Windows: double-click "start-website.bat" (needs Python)
+Or in the VS Code terminal: python3 -m http.server 8000
+Then open http://localhost:8000

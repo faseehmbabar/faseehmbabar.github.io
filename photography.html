@@ -73,6 +73,9 @@
   			}
 		</style>
 		<link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
+		<link rel="stylesheet" href="assets/css/magic.css" />
+	<link rel="stylesheet" href="assets/css/more.css" />
+		<meta property="og:image" content="https://faseehmbabar.github.io/images/social-card.jpg" />
 	</head>
 	<body class="is-preload">
 
@@ -89,6 +92,8 @@
 						<ul class="links">
 							<li><a href="index.html">Home</a></li>
 							<li><a href="about.html">About</a></li>
+							<li><a href="books.html">Books</a></li>
+							<li><a href="projects.html">Projects</a></li>
 							<li><a href="portfolio.html">Portfolio</a></li>
 							<li><a href="platformer.html">Platformer</a></li>
 						</ul>
@@ -113,6 +118,9 @@
 									<p>A collection of cinematic photographs captured throughout the virtual worlds of the games I play.</p>
 								</header>
 
+								<hr />
+
+								<div class="ring-stage"><div class="photo-ring"><img src="images/thumbs/cyberpunk/cyberpunk1.webp" alt="Cyberpunk 2077 screenshot" draggable="false" /><img src="images/thumbs/spiderman/spiderman2.webp" alt="Spider-Man 2 screenshot" draggable="false" /><img src="images/thumbs/cyberpunk/cyberpunk5.webp" alt="Cyberpunk 2077 screenshot" draggable="false" /><img src="images/thumbs/spiderman/spiderman5.webp" alt="Spider-Man 2 screenshot" draggable="false" /><img src="images/thumbs/cyberpunk/cyberpunk12.webp" alt="Cyberpunk 2077 screenshot" draggable="false" /><img src="images/thumbs/spiderman/spiderman13.webp" alt="Spider-Man 2 screenshot" draggable="false" /><img src="images/thumbs/cyberpunk/cyberpunk3.webp" alt="Cyberpunk 2077 screenshot" draggable="false" /><img src="images/thumbs/spiderman/spiderman1.webp" alt="Spider-Man 2 screenshot" draggable="false" /><img src="images/thumbs/cyberpunk/cyberpunk16.webp" alt="Cyberpunk 2077 screenshot" draggable="false" /><img src="images/thumbs/spiderman/spiderman11.webp" alt="Spider-Man 2 screenshot" draggable="false" /></div></div>
 								<hr />
 
 								<!-- Cyberpunk 2077-->
@@ -148,7 +156,7 @@
 									</div>
 									<div id="success-message" class="sib-form-message-panel" style="font-family: Helvetica, sans-serif; font-size: 16px; text-align: left; color: #085229; background-color: #e7faf0; border-color: #13ce66; border-radius: 3px; max-width: 540px;">
 										<div class="sib-form-message-panel__text sib-form-message-panel__text--center">
-											<svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon"><path d="M256 8C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.003 248-248S392.967 8 256 8 256 8zm0 464c-118.664 0-216-96.055-216-216 0-118.663 96.055-216 216-216 118.664 0 216 96.055 216 216 0 118.663-96.055 216-216 216zm141.63-274.961L217.15 376.071c-4.705 4.667-12.303 4.637-16.97-.068l-85.878-86.572c-4.667-4.705-4.637-12.5.068-16.97l8.52-8.451c4.705-4.667 12.303-4.637 16.97.068l68.976 69.533 163.441-162.13c4.705-4.667 12.303-4.637 16.97.068l8.451 8.52c4.668 4.705 4.637 12.5-.068 16.97z" /></svg>
+											<svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon"><path d="M256 8C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.003 248-248S392.967 8 256 8zm0 464c-118.664 0-216-96.055-216-216 0-118.663 96.055-216 216-216 118.664 0 216 96.055 216 216 0 118.663-96.055 216-216 216zm141.63-274.961L217.15 376.071c-4.705 4.667-12.303 4.637-16.97-.068l-85.878-86.572c-4.667-4.705-4.637-12.5.068-16.97l8.52-8.451c4.705-4.667 12.303-4.637 16.97.068l68.976 69.533 163.441-162.13c4.705-4.667 12.303-4.637 16.97.068l8.451 8.52c4.668 4.705 4.637 12.5-.068 16.97z" /></svg>
 											<span class="sib-form-message-panel__inner-text">Your subscription has been successful!!!</span>
 										</div>
 									</div>
@@ -366,7 +374,8 @@
 
             const img = document.createElement("img");
 
-            img.src = photo;
+            img.src = photo.replace("images/", "images/thumbs/");
+            img.loading = "lazy";
             img.alt = galleryName + " Photograph";
 
             img.addEventListener("click", () => {
@@ -412,5 +421,7 @@
 
 </script>
 
+		<script src="assets/js/magic.js"></script>
+	<script src="assets/js/more.js"></script>
 	</body>
 </html>

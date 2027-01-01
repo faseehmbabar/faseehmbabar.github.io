@@ -1,0 +1,100 @@
+/* more.css - 1. Fire  2. Progress bar  3. Jump box  4. 3D tilt and glow
+   5. Photo ring  6. Skill sphere  7. Tool strip  8. Filters */
+
+/* 1. Doom fire at the bottom of the intro */
+#intro { position: relative; isolation: isolate; }
+#fire { position: absolute; left: 0; bottom: 0; width: 100%; height: 16rem; z-index: -1; image-rendering: pixelated; pointer-events: none; opacity: .85;
+	-webkit-mask-image: linear-gradient(transparent, #000 70%); mask-image: linear-gradient(transparent, #000 70%); }
+#intro > h1, #intro > p { text-shadow: 0 2px 12px #000; }
+
+/* 2. Reading progress */
+#progress { position: fixed; top: 0; left: 0; height: 4px; width: 0; z-index: 100001; background: linear-gradient(90deg, #187636, #85f27a); }
+
+/* 3. Quick jump (Ctrl + K) */
+#jump { width: min(92vw, 28rem); padding: 1rem; background: #14181a; color: #dfe3e0; border: 2px solid #3fd946; }
+#jump::backdrop { background: rgba(0,0,0,.8); }
+#jump input { width: 100%; padding: .6rem; background: #1f2422; color: #fff; border: 1px solid #3a453e; }
+#jump a { display: block; padding: .4rem .6rem; color: #dfe3e0; border: 0; }
+#jump a:hover, #jump a:focus { background: #2f3a34; }
+
+/* 4. Cards that lean toward the mouse, with a soft light */
+.tilt3d { transition: transform .15s ease-out; transform-style: preserve-3d; will-change: transform; }
+.glow { background-image: radial-gradient(22rem circle at var(--x, -30rem) var(--y, -30rem), rgba(63,217,70,.14), transparent 70%); }
+
+/* 5. Rotating 3D ring of screenshots */
+.ring-stage { height: 17rem; overflow: hidden; perspective: 1100px; cursor: grab; touch-action: pan-y; display: flex; align-items: center; justify-content: center; user-select: none; }
+.ring-stage:active { cursor: grabbing; }
+.photo-ring { position: relative; width: 14rem; height: 9rem; transform-style: preserve-3d; }
+.photo-ring img { position: absolute; width: 100%; height: 100%; object-fit: cover; border: 2px solid #3fd946; border-radius: 6px; -webkit-box-reflect: below 6px linear-gradient(transparent 65%, rgba(0,0,0,.35)); }
+
+/* 6. Spinning sphere of skills */
+.sphere { position: relative; height: 22rem; max-width: 30rem; margin: 0 auto 2rem; touch-action: pan-y; }
+.sphere span { position: absolute; left: 50%; top: 50%; white-space: nowrap; font: 700 1.25rem "Courier New", monospace; color: #6ff066; }
+
+/* 7. Moving strip of tools */
+.tool-strip { overflow: hidden; white-space: nowrap; margin: 2rem 0; padding: .8rem 0; border-top: 1px solid #2f3a34; border-bottom: 1px solid #2f3a34; }
+.tool-strip div { display: inline-block; animation: slide 40s linear infinite; font: 700 1.2rem "Courier New", monospace; letter-spacing: .1em; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* 8. Project filter buttons */
+.filters { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+html[data-theme="dark"] .filters .button[aria-pressed="true"] { background-color: #3fd946; color: #04210a !important; }
+#main section.post[hidden] { display: none; }
+
+@media screen and (max-width: 736px) {
+	.photo-ring { width: 8rem; height: 5.5rem; }
+	.ring-stage { height: 12rem; }
+	.sphere { height: 18rem; }
+	#fire { height: 11rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tool-strip div { animation: none; } }
+
+/* v3 */
+.duo h2 .one{display:block;white-space:nowrap;font-size:min(4.3vw,2.6rem);letter-spacing:0}
+#main pre.page-sheet{font:italic 1rem/1.7 Georgia,serif;white-space:pre-wrap;text-align:left;text-transform:none}
+.page-sheet i{opacity:.65}
+.tool-strip div{display:inline-flex;align-items:center}
+.tool-strip img{height:2.8rem;width:auto;margin:0 1.6rem}
+.folder{filter:drop-shadow(0 14px 14px #000a)}
+html[data-theme="dark"] #main .folder button.flap{background:linear-gradient(160deg,#6df573,#24a335 55%,#157a29);box-shadow:inset 0 2px 0 #fff6}
+.folder:not(.is-open):hover a.paper:nth-of-type(1){translate:-1.2rem -2.4rem;rotate:-8deg}
+.folder:not(.is-open):hover a.paper:nth-of-type(2){translate:0 -3rem}
+.folder:not(.is-open):hover a.paper:nth-of-type(3){translate:1.2rem -2.4rem;rotate:8deg}
+.folder a.paper{transition:translate .3s,rotate .3s,transform .5s cubic-bezier(.2,1.5,.4,1)!important}
+#ghazal{width:min(92vw,40rem);max-height:88vh;background:#f3ead7;color:#2a2118;border:10px solid #27324a;border-radius:8px;padding:1.5rem}
+#ghazal::backdrop{background:#000c}
+#ghazal[open]{animation:leaf .6s ease-out}
+@keyframes leaf{from{transform:perspective(900px) rotateY(-80deg);opacity:0}}
+#ghazal div{font:1.15rem/2.6 "Noto Nastaliq Urdu",serif;text-align:center}
+html[data-theme="dark"] #ghazal button{color:#2a2118!important}
+.paper-article{text-align:left}
+.paper-article h2{margin-top:2.5rem;scroll-margin-top:1rem}
+.toc{border-block:1px solid #3a453e;padding:1rem 0}
+@media(max-width:736px){
+ #fire.stuck{position:fixed;height:7rem;z-index:50;transition:opacity .3s}
+ #fire.gone{opacity:0}
+}
+.tool-strip span{margin:0 1.6rem}.tool-strip img{margin:0;vertical-align:middle}@media(max-width:736px){#ghazal{padding:.6rem}#ghazal div{font-size:.9rem}}
+
+.tool-strip svg{vertical-align:middle}
+.photo-ring{width:19rem;height:12rem}.ring-stage{height:23rem}
+.binder{display:grid;grid-template-columns:15rem minmax(0,1fr);border:1px solid #3a453e;border-radius:8px;text-align:left}
+.binder aside{background:#10140f;border-right:1px solid #3a453e;padding:1rem .5rem}
+.binder aside nav{position:sticky;top:1rem;max-height:90vh;overflow:auto}
+.binder ol{list-style:none;padding:0;margin:0;font-size:.85rem;line-height:1.4}
+.binder li{padding:0}
+html[data-theme="dark"] #main .binder aside a{display:block;padding:.45rem .6rem;border:0;border-radius:4px}
+html[data-theme="dark"] #main .binder aside a.on{background:#24a335;color:#04210a}
+.editor-pane{padding:1.5rem 2rem}.editor-pane h2{margin-top:0}
+.pager{display:flex;justify-content:space-between}
+html[data-theme="dark"] #main a.hold{display:block;width:max-content;margin:0 auto 1.5rem;padding:.9rem 2rem;border:2px solid #3fd946;border-radius:6px;font-weight:700;background:linear-gradient(#24a335,#24a335) bottom/100% 0 no-repeat;transition:background-size .2s;user-select:none;-webkit-touch-callout:none;touch-action:none}
+html[data-theme="dark"] #main a.hold.filling{background-size:100% 100%;transition:background-size 1.5s linear;color:#fff}
+@media(max-width:736px){
+ .photo-ring{width:11rem;height:7.5rem}.ring-stage{height:15rem}
+ .binder{grid-template-columns:minmax(0,1fr)}
+ .binder aside{border-right:0;border-bottom:1px solid #3a453e}
+ .binder aside nav{position:static;max-height:13rem}
+ .editor-pane{padding:1rem}
+}
+.editor-pane p,.editor-pane li{text-align:left}
+.book .spine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
