@@ -12,7 +12,7 @@ window.addEventListener('scroll', function () {
 
 // ---------- 2. Quick jump: Ctrl + K (Cmd + K on Mac) ----------
 var pages = [['index.html', 'Home'], ['about.html', 'About'], ['books.html', 'Books'], ['projects.html', 'Projects'],
-	['portfolio.html', 'Portfolio'], ['photography.html', 'Photography'], ['platformer.html', 'Platformer'], ['lucid-dreaming.html', 'Lucid Dreaming']];
+	['photography.html', 'Photography'], ['platformer.html', 'Platformer'], ['lucid-dreaming.html', 'Lucid Dreaming']];
 var jump = document.createElement('dialog');
 jump.id = 'jump';
 var list = '';
