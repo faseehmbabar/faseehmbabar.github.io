@@ -2,7 +2,7 @@
 
 # Hey, I'm Faseeh M. Babar 👋
 
-**CS Student • Dark Fantasy Author • Graphic Designer • Virtual Photographer**
+**CS Student • Dark Fantasy Author • Game Developer • Virtual Photographer**
 
 *Stories, software, and creativity—all in one corner of the internet.*
 
@@ -13,11 +13,13 @@
 
 ---
 
-### Welcome to my digital headquarters.
+### Welcome to my Digital Headquarters.
 
-I'm a Computer Science student based in Islamabad, Pakistan, who lives somewhere between code editors, dark fantasy worlds, and virtual camera lenses. This repository powers my personal portfolio website—a growing archive of everything I write, build, design, and capture.
+I'm a Computer Science student based in Islamabad, Pakistan, with interests that stretch well beyond programming. I spend my time working on software, developing games, writing dark fantasy, experimenting with graphic design, and capturing virtual photography.
 
-Whether you're here to check out my latest CS experiments, read about *The Huntsman*, browse my artwork, or just break the entire website for fun, I'm glad you stopped by.
+This repository is home to my personal website, where I bring these interests together and share the things I'm working on. It's a space that grows alongside me, with new projects, ideas, experiments, and creative work finding their way onto it.
+
+Have a look around. You might find a programming project, a story, a collection of photographs, or even a little something you can play in your browser.
 
 ### What You'll Find on the Site
 
@@ -27,8 +29,8 @@ Whether you're here to check out my latest CS experiments, read about *The Hunts
 * **💻 CS Projects**
   A collection of programming projects charting my growth as a Computer Science student—from early late-night experiments to full-fledged builds.
 
-* **🎨 Graphic Design**
-  Cinematic posters, book covers, photo manipulations, and social media visuals crafted with Affinity and a lot of caffeine.
+* **🎨 Lucid Dreaming**
+  An archive of my personal experiences, observations and theories on the different aspects of Lucid Dreams-all documented in one place
 
 * **📸 Virtual Photography**
   In-game shots framed like movie stills, focused on lighting, mood, and visual storytelling.
@@ -44,10 +46,15 @@ Whether you're here to check out my latest CS experiments, read about *The Hunts
 
 ### Built With
 
-* **HTML5, CSS3 & JavaScript** — keeping things fast, clean, and lightweight
-* **Affinity** — for posters, covers, and visual assets
-* **HTML5 UP** — base layout inspiration
-* **GitHub Pages** — free, reliable hosting
+* **HTML5** — structuring the website and its content.
+* **CSS3 & Sass** — styling, layouts, animations, and visual effects.
+* **JavaScript & jQuery** — interactive elements and website functionality.
+* **C++ & raylib** — powering the browser-based platformer.
+* **Emscripten & WebAssembly** — bringing compiled C++ code to the browser.
+* **Affinity** — creating posters, covers, and visual assets.
+* **HTML5 UP** — the foundation and original template inspiration.
+* **Git & GitHub** — version control and project hosting.
+* **GitHub Pages** — deploying the website to the web.
 
 ### Let's Connect
 
@@ -59,5 +66,5 @@ Whether you're here to check out my latest CS experiments, read about *The Hunts
 ---
 
 <div align="center">
-  <sub>© 2026 <strong>Faseeh M. Babar</strong>. All original writing, artwork, photography, and projects belong to the author.</sub>
+  <sub>© 2026-27 <strong>Faseeh M. Babar</strong>. All original writing, artwork, photography, and projects belong to the author.</sub>
 </div>
