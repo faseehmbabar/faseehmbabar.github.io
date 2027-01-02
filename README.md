@@ -54,7 +54,7 @@ Whether you're here to check out my latest CS experiments, read about *The Hunts
 * 🌐 **Website:** [faseehmbabar.github.io](https://faseehmbabar.github.io)
 * 🐙 **GitHub:** [@faseehmbabar](https://github.com/faseehmbabar)
 * 📧 **Email:** [faseehwriter@gmail.com](mailto:faseehwriter@gmail.com)
-* 💬 **Socials:** Catch my Discord, Facebook, and Instagram links directly on the site!
+* 💬 **Socials:** Catch my Discord, LinkedIn, and Instagram links directly on the site!
 
 ---
 
